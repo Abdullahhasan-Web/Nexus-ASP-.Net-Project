@@ -1,0 +1,31 @@
+﻿@model List<PaymentMethod.Models.PaymentTransaction>
+@{
+	Layout = "/Views/Shared/Account_Layout.cshtml";
+}
+<div class="main-panel">
+
+
+	<div class="row">
+		<div class="col-12 " style="text-align: center;margin: auto;">
+
+<h2 class="text-center">Payment Records</h2>
+<table class="table table-bordered table-striped">
+	<thead class="table-dark"> <tr> <th>#</th> <th>Account ID</th> <th>Customer</th> <th>Email</th> <th>Description</th> <th>Amount</th> <th>Status</th> <th>Payment Date</th> </tr> </thead>
+	<tbody>
+		@foreach (var tx in Model)
+		{
+			<tr> <td>@tx.Id</td> <td>@tx.AccountId</td> <td>@tx.CustomerName</td> <td>@tx.CustomerEmail</td> <td>@tx.Description</td> <td>@(tx.Amount / 100.0M):C</td> <!-- convert cents to $ --> <td>@tx.Status</td> <td>@tx.PaymentDate.ToString("g")</td> </tr>
+		}
+	</tbody>
+</table>
+
+		</div>
+	</div>
+
+
+
+</div>
+
+
+
+@* <a asp-controller="Payment" asp-action="Index" class="btn btn-info"> View All Payments </a> *@

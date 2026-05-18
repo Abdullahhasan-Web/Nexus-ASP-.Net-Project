@@ -1,0 +1,41 @@
+﻿@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Feedback>
+@{
+    ViewData["Title"] = "Feedback List";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml"; // Or your layout
+}
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+<h2>Feedback List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Message</th>
+            <th>Email</th>
+            <th>Submitted At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                 <td>@item.FirstName</td>
+                 <td>@item.LastName</td>
+                <td>@item.Message</td>
+                <td>@item.Email</td>
+                <td>@item.SubmittedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+        </div>
+    </div>
+
+
+
+</div>

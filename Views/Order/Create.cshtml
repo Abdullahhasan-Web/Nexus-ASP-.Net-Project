@@ -1,0 +1,90 @@
+﻿@* @model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Order
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Place New Connection Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="PlanId" class="control-label">Select Plan</label>
+        <select asp-for="PlanId" class="form-control" asp-items="@(new SelectList(ViewBag.Plans, "PlanId", "PlanName"))">
+            <option value="">-- Select Plan --</option>
+        </select>
+        <span asp-validation-for="PlanId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ConnectionType" class="control-label">Connection Type</label>
+        <select asp-for="ConnectionType" class="form-control" asp-items="@(new SelectList(ViewBag.Connection, "ConnectionId", "ConnectionType"))">
+            <option value="">-- Select Connection --</option>
+        </select>
+        <span asp-validation-for="ConnectionType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Place Order</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+ *@
+
+
+        @model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Order
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Place New Connection Order";
+    Layout = "/Views/Shared/Retail_Layout.cshtml";
+
+}
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+<h2>@ViewData["Title"]</h2>
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="form-group"> <label asp-for="PlanId" class="control-label">Select Plan</label> <select asp-for="PlanId" class="form-control" asp-items="@(new SelectList(ViewBag.Plans, "PlanId", "PlanName"))"> <option value="">-- Select Plan --</option> </select> <span asp-validation-for="PlanId" class="text-danger"></span> </div>
+    pgsql
+    Copy
+    Edit
+    <div class="form-group">
+        <label asp-for="ConnectionType" class="control-label">Connection Type</label>
+        <select asp-for="ConnectionType" class="form-control" asp-items="@(new SelectList((List<string>)ViewBag.ConnectionTypes))">
+            <option value="">-- Select Connection Type --</option>
+        </select>
+        <span asp-validation-for="ConnectionType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Place Order</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+        </div>
+    </div>
+
+
+
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

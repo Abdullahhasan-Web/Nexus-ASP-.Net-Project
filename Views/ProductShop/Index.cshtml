@@ -1,0 +1,28 @@
+﻿@* @model List<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Product> *@
+	@model NEXUS_SERVICE_MARKETING_SYSTEM.viewModels.PlansAndFeedbackViewModel
+
+@{
+	ViewData["Title"] = "Products";
+}
+<div class="Container mt-5">
+	<div class="row">
+		<h2>All Products</h2>
+		@foreach (var product in Model.products)
+		{
+			<div class="col-md-4">
+				<div class="card h-100">
+					<img src="~/products/@product.ImagePath" class="card-img-top" alt="@product.ProductName" style="height:250px;" />
+					<div class="card-body justify-content-between">
+						<h5 class="card-title">@product.ProductName</h5>
+						<p class="card-text">@product.Description</p>
+						<p class="card-text">@product.Price</p>
+						<form asp-controller="Cart" asp-action="AddToCart" method="post">
+							<input type="hidden" name="productId" value="@product.ProductId" />
+							<button type="submit" class="btn-outline-primary btn-sm">Add To Cart</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+</div>

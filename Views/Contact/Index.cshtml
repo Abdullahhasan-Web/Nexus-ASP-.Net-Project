@@ -1,0 +1,45 @@
+﻿@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Contact>
+@{
+    ViewData["Title"] = "All Contacts";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+}
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12" style="text-align: center; margin: auto;">
+<h2>All Contacts</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Message</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var contact in Model)
+        {
+            <tr>
+                <td>@contact.FullName</td>
+                <td>@contact.Email</td>
+                <td>@contact.PhoneNumber</td>
+                <td>@contact.Message</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@contact.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+        </div>
+    </div>
+</div>

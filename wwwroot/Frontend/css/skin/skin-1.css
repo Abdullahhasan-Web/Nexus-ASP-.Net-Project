@@ -1,0 +1,17 @@
+:root {
+    --primary: #702FFF;
+    --secondary: #000248;
+    --primary-hover: #5917EB;
+    --primary-dark: #5021B9;
+    --rgba-primary-1: rgba(56, 101, 235, 0.1);
+    --rgba-primary-2: rgba(56, 101, 235, 0.2);
+    --rgba-primary-3: rgba(56, 101, 235, 0.3);
+    --rgba-primary-4: rgba(56, 101, 235, 0.4);
+    --rgba-primary-5: rgba(56, 101, 235, 0.5);
+    --rgba-primary-6: rgba(56, 101, 235, 0.6);
+    --rgba-primary-7: rgba(56, 101, 235, 0.7);
+    --rgba-primary-8: rgba(56, 101, 235, 0.8);
+    --rgba-primary-9: rgba(56, 101, 235, 0.9);
+    --title: #071c35;
+    --gray: #f5f5f5;
+}

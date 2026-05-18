@@ -1,0 +1,54 @@
+﻿@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Product>
+@{
+	ViewData["Title"] = "Product Inventory";
+	Layout = "/Views/Shared/Technical_Layout.cshtml";
+}
+
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+<h2>Product Inventory</h2> 
+<table class="table table-bordered table-striped mt-3">
+	<thead class="thead-dark">
+		<tr>
+			<th>Image</th>
+			<th>Name</th>
+			<th>Description</th>
+			<th>Vendor</th>
+			<th>Stock</th>
+			@* <th style="width: 160px;">Actions</th> *@
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@if (!string.IsNullOrEmpty(item.ImagePath))
+					{
+						<img src="@Url.Content("~/products/" + item.ImagePath)" width="80" class="img-thumbnail" />
+					}
+					else
+					{
+						<span class="text-muted">No image</span>
+					}
+				</td>
+				<td>@item.ProductName</td>
+				<td>@item.Description</td>
+				<td>@item.Vendor?.VendorName</td>
+				@* <td>@item.Price.ToString("C")</td> *@
+				<td>@item.StockCount</td>
+				@* <td>@item.CreatedAt.ToShortDateString()</td>  *@
+				@* <td> <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-primary">Edit</a> <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">Delete</a> </td> *@
+			</tr>
+		}
+	</tbody>
+</table>
+		</div>
+	</div>
+
+
+
+</div>

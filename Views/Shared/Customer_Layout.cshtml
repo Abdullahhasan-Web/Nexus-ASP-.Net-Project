@@ -1,0 +1,333 @@
+﻿@* @model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Customer *@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <style>
+        .btn.logout-hover {
+            transition: transform 0.2s ease, font-size 0.2s ease;
+        }
+
+            .btn.logout-hover:hover {
+                transform: scale(1.1);
+            }
+    </style>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta -->
+    <!-- Title -->
+    <title>Nexus | Web Agnecy Bootstrap 5 HTML Template</title>
+
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" href="~/Frontend/images/favicon.png">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Stylesheet -->
+    <link href="~/Frontend/vendor/lightgallery/css/lightgallery.css" rel="stylesheet">
+    <link href="~/Frontend/vendor/lightgallery/css/lg-zoom.css" rel="stylesheet">
+    <link href="~/Frontend/vendor/magnific-popup/magnific-popup.min.css" rel="stylesheet">
+    <link href="~/Frontend/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="~/Frontend/vendor/animate/animate.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sarabun:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+
+    <link rel="stylesheet" href="~/Frontend/css/style.css">
+
+    <link rel="stylesheet" href="~/Frontend/vendor/rangeslider/rangeslider.css">
+    <link rel="stylesheet" class="skin" href="~/Frontend/css/skin/skin-1.css">
+</head>
+    <body id="bg">
+        <div id="loading-area">
+            <div>
+                <div class="text">Nexus</div>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="page-wraper">
+
+            <!-- Header -->
+            <header class="site-header mo-left header style-2">
+
+                <!-- Main Header -->
+                <div class="sticky-header main-bar-wraper navbar-expand-lg">
+                    <div class="main-bar clearfix ">
+                        <div class="container clearfix bg-white">
+                            <!-- Website Logo -->
+                            <div class="logo-header mostion logo-dark">
+                            <a href="/Customer/Index"><img src="/Frontend/images/logo-2.svg" alt=""></a>
+
+                            </div>
+                            <!-- Nav Toggle Button -->
+                            <button class="navbar-toggler collapsed navicon justify-content-end" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+                            <!-- Extra Nav -->
+                        <div class="extra-nav">
+                            <div class="extra-cell">
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <form class="" method="post" asp-controller="Account" asp-action="Logout" style="display: inline;">
+                                        <button type="submit" class="btn btn-danger logout-hover" style="border:none; background:none; color: darkblue; cursor:pointer;">
+                                            <i class="fa fa-sign-out-alt"></i> Logout
+                                        </button>
+                                    </form>
+
+                                }
+                                else
+                                {
+                                <a href="/Customer/SignUp">Sign Up</a>
+                                 < a href ="/Customer/Login" > Login </ a >
+                                                   
+                                }
+                            </div>
+                        </div>
+                            @* <div class="extra-nav"> *@
+                            @*     <div class="extra-cell "> *@
+                            @*         <!-- class="btn btn-primary" --> *@
+                            @*         <a href="/Customer/SignUp">Sign Up / </a> *@
+                            @*     <a href="/Customer/Login">Login</a> *@
+
+                            @*     </div> *@
+                            @* </div> *@
+                            <!-- Extra Nav -->
+
+                            <div class="header-nav navbar-collapse collapse justify-content-end" id="navbarNavDropdown">
+                                <div class="logo-header">
+                                <a href="/Customer/Index"><img src="/Frontend/images/logo-2.svg" alt=""></a>
+                                </div>
+                                <ul class="nav navbar-nav navbar navbar-left">
+                                <li><a href="/Customer/Index">Home</a></li>
+                                    <li><a href="/Customer/About">About Us</a></li>
+
+                                <li><a href="/Customer/Services">Services</a></li>
+                              
+
+                                    <!-- <li class="sub-menu-down"><a href="javascript:void(0);">Pages</a>
+                                        <ul class="sub-menu">
+
+                                            <li>
+                                                <a href="javascript:void(0);">Services<i class="fa fa-angle-right"></i></a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="services.html">Services</a></li>
+                                                    <li><a href="services-details.html">Services Details</a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="team.html">Team</a></li>
+
+                                            <li><a href="comming-soon.html">Coming Soon</a></li>
+                                            <li><a href="under-construct.html">Under Construct</a></li>
+                                            <li><a href="error-404.html">Error 404</a></li>
+                                        </ul>
+                                    </li> -->
+                                    <li><a href="/Customer/Blog_Details">Blog</a></li>
+
+                                    <!-- <li class="sub-menu-down"><a href="javascript:void(0);">Blog</a>
+                                        <ul class="sub-menu">
+                                            <li><a href="blog-grid-2.html">Blog Grid 2</a></li>
+                                            <li><a href="blog-details.html">Blog Details</a></li>
+                                        </ul>
+                                    </li> -->
+                                <li><a href="/Customer/Contact">Contact Us</a></li>
+                                <li><a href="/Checkout/Myorders">My Orders</a></li>
+                                <li><a href="/Cart/MyOrders"><i class="fa-solid fa-cart-shopping" style="color : darkblue"></i></a></li>
+                                </ul>
+                                <div class="ic-social-icon">
+                                    <ul>
+                                        <li><a class="fab fa-facebook-f" target="_blank" href="https://www.facebook.com/"></a></li>
+                                        <li><a class="fab fa-twitter" target="_blank" href="https://twitter.com/?lang=en"></a></li>
+                                        <li><a class="fab fa-linkedin-in" href="https://www.linkedin.com/"></a></li>
+                                        <li><a class="fab fa-instagram" target="_blank" href="https://www.instagram.com/?hl=en"></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Header End -->
+            </header>
+    <div>
+        @RenderBody()
+    </div>
+            <!-- Footer -->
+            <footer class="site-footer style-2" id="footer">
+                <div class="footer-top">
+                    <div class="container">
+                        <div class="row m-b30">
+                            <div class="col-lg-5">
+                                <div class="widget widget_about">
+                                    <div class="footer-logo logo-white">
+                                    <a href="/Customer/Index"><img src="/Frontend/images/logo-white-2.svg" alt=""></a>
+                                    </div>
+                                    <p>
+                                        Nexus Communication System connects you to the world with unmatched reliability.
+                                        Experience seamless digital services designed for the future.
+                                    </p>
+                                    <div class="ic-social-icon">
+                                        <ul>
+                                            <li><a class="fab fa-facebook-f" target="_blank" href="https://www.facebook.com/"></a></li>
+                                            <li><a class="fab fa-instagram" target="_blank" href="https://www.instagram.com/?hl=en"></a></li>
+                                            <li><a class="fab fa-twitter" target="_blank" href="https://twitter.com/?lang=en"></a></li>
+                                            <li><a class="fab fa-linkedin-in" href="https://www.linkedin.com/" target="_blank"></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                                <form class="icSubscribe" action="script/mailchamp.php" method="post">
+                                    <div class="ft-subscribe">
+                                        <h4 class="footer-title">Subscribe To Our Newsletter</h4>
+                                        <div class="icSubscribeMsg text-white"></div>
+                                        <div class="ft-row">
+                                            <input name="icEmail" required="required" type="email" placeholder="Your Email Addess" class="form-control">
+                                            <button name="submit" value="Submit" type="submit" class="btn btn-primary">Subscribe Now</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-4 col-sm-8">
+                                <div class="widget widget_about">
+                                    <h4 class="footer-title">Contact Us</h4>
+                                    <div class="widget widget_getintuch">
+                                        <ul>
+                                            <li>
+                                                <i class="fa-solid fa-location-dot"></i>
+                                                <span>C-21, Lucknow Society Sector 31 E Korangi, Karachi</span>
+                                            </li>
+                                            <li>
+                                                <i class="fa-solid fa-phone-volume"></i>
+                                                <span><a href="tel:+4733378901">+92 3273609386</a><br><a href="tel:+4733378901">+92 3248384604</a></span>
+                                            </li>
+                                            <li>
+                                                <i class="fa-solid fa-envelopes-bulk"></i>
+                                                <span>abdullahsyed1707@gmail.com<br />m.huzaifa14441@gamil.com</span>
+                                            </li>
+
+
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 col-sm-4 col-6">
+                                <div class="widget widget_services">
+                                    <h4 class="footer-title">Our Links</h4>
+                                    <ul>
+                                        <li><a href="/Customer/Index">Home</a></li>
+                                        <li><a href="about-us.html">About Us</a></li>
+                                        <li><a href="services.html">Services</a></li>
+                                        <li><a href="blog-details.html">News</a></li>
+                                        <li><a href="contact-us.html">Contact Us</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- <div class="col-xl-2 col-lg-2 col-sm-4 col-6">
+                                <div class="widget widget_services">
+                                    <h4 class="footer-title">Other Links</h4>
+                                    <ul>
+                                        <li><a href="javascript:void(0);">FAQ</a></li>
+                                        <li><a href="javascript:void(0);">Support</a></li>
+                                        <li><a href="javascript:void(0);">Help</a></li>
+                                        <li><a href="javascript:void(0);">Privacy Policy</a></li>
+                                        <li><a href="javascript:void(0);">Terms Of Use</a></li>
+                                    </ul>
+                                </div>
+                            </div> -->
+                            <div class="col-xl-4 col-lg-4 col-sm-8 ms-auto">
+                                <div class="widget recent-posts-entry">
+                                    <h4 class="footer-title">Latest Post</h4>
+                                    <div class="widget-post-bx">
+                                        <div class="widget-post clearfix">
+                                            <div class="ic-media">
+                                            <img src="/Frontend/images/blog/recent-blog/pic1.jpg" alt="">
+                                            </div>
+                                            <div class="ic-info">
+                                                <h6 class="title"><a href="blog-details.html">Aliqua sodales vestibulum risus nterdum malesuad</a></h6>
+                                                <div class="ic-meta">
+                                                    <ul>
+                                                        <li class="post-date"><i class="fa-solid fa-calendar-days"></i> 7 June, 2024</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="widget-post clearfix">
+                                            <div class="ic-media">
+                                            <img src="/Frontend/images/blog/recent-blog/pic2.jpg" alt="">
+                                            </div>
+                                            <div class="ic-info">
+                                                <h6 class="title"><a href="blog-details.html">How To Make Money From The Agency Phenomenon</a></h6>
+                                                <div class="ic-meta">
+                                                    <ul>
+                                                        <li class="post-date"><i class="fa-solid fa-calendar-days"></i> 7 June, 2024</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- footer bottom part -->
+                <div class="footer-bottom">
+                    <div class="container">
+                        <span class="copyright-text">Copyright ©<span class="current-year"> 2025 </span>. Made By Syed Abdullah Hasan And Huhammad Huzaifa </span>
+                    </div>
+                </div>
+            </footer>
+            <!-- Footer End -->
+
+            <button class="scroltop icon-up" type="button"><i class="fas fa-arrow-up"></i></button>
+        </div>
+        <!-- JAVASCRIPT FILES ========================================= -->
+    <script src="~/Frontend/js/jquery.min.js"></script>
+        <!-- JQUERY.MIN JS -->
+        <script src="~/Frontend/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <!-- BOOTSTRAP.MIN JS -->
+
+        <script src="~/Frontend/vendor/wow/wow.js"></script>
+        <!-- WOW JS -->
+        <script src="~/Frontend/vendor/rangeslider/rangeslider.js"></script>
+        <!-- RANGESLIDER -->
+        <script src="~/Frontend/vendor/magnific-popup/magnific-popup.js"></script>
+        <!-- MAGNIFIC POPUP JS -->
+        <script src="~/Frontend/vendor/masonry/isotope.pkgd.min.js"></script>
+        <!-- ISOTOPE -->
+        <script src="~/Frontend/vendor/imagesloaded/imagesloaded.js"></script>
+        <!-- IMAGESLOADED -->
+        <script src="~/Frontend/vendor/masonry/masonry-4.2.2.js"></script>
+        <!-- MASONRY -->
+        <script src="~/Frontend/vendor/lightgallery/lightgallery.min.js"></script>
+        <!-- LIGHTGALLERY -->
+        <script src="~/Frontend/vendor/lightgallery/plugins/lg-zoom.min.js"></script>
+        <!-- LIGHTGALLERY -->
+        <script src="~/Frontend/vendor/counter/waypoints-min.js"></script>
+        <!-- WAYPOINTS JS -->
+        <script src="~/Frontend/vendor/counter/counterup.min.js"></script>
+        <!-- COUNTERUP JS -->
+        <script src="~/Frontend/vendor/swiper/swiper-bundle.min.js"></script>
+        <!-- OWL-CAROUSEL -->
+
+        <script src="~/Frontend/js/ic.carousel.js"></script>
+        <!-- OWL-CAROUSEL -->
+        <script src="~/Frontend/js/ic.ajax.js"></script>
+        <!-- AJAX -->
+        <script src="~/Frontend/js/custom.js"></script>
+        <!-- CUSTOM JS -->
+    @RenderSection("Scripts", required: false)
+
+
+    </body>
+</html>

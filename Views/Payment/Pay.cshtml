@@ -1,0 +1,28 @@
+﻿@model PaymentMethod.Models.PaymentViewModel
+@{
+    ViewData["Title"] = "Pay Your Bill";
+    Layout = "/Views/Shared/Customer_Layout.cshtml";
+}
+<div class="main-panel" style="padding:100px 100px;">
+    <div class="row">
+        <div class="col-12 text-center">
+<div class="container mt-5">
+    <h2>Pay Your Bill</h2>
+    <p><strong>Name:</strong> @Model.CustomerName</p>
+    <p><strong>Email:</strong> @Model.CustomerEmail</p>
+    <p><strong>Account ID:</strong> @Model.AccountId</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Amount:</strong> $@( (Model.Amount / 100.0M).ToString("F2") )</p>
+
+    <form asp-action="CreateCheckoutSession" method="post">
+        <input type="hidden" asp-for="CustomerName" />
+        <input type="hidden" asp-for="CustomerEmail" />
+        <input type="hidden" asp-for="Amount" />
+        <input type="hidden" asp-for="AccountId" />
+        <input type="hidden" asp-for="Description" />
+        <button type="submit" class="btn btn-primary">Pay Now</button>
+    </form>
+</div>
+        </div>
+    </div>
+</div>

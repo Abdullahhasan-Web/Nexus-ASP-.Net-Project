@@ -1,0 +1,57 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Order
+
+@{
+	ViewBag.Title = "Track Order";
+    Layout = "/Views/Shared/Retail_Layout.cshtml";
+
+}
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+<h2>Order Status</h2>
+@* TempData["Message"] = "Order placed successfully!"; *@
+@if (TempData["Message"] != null)
+{
+	<div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Order Code</th>
+        <td>@Model.OrderCode</td>
+    </tr>
+    <tr>
+        <th>Customer</th>
+        <td>@Model.Customer.Name</td>
+    </tr>
+    <tr>
+        <th>Order Date</th>
+        <td>@Model.OrderDate.ToString("yyyy-MM-dd")</td>
+    </tr>
+    <tr>
+        <th>Connection Type</th>
+        <td>@Model.ConnectionType</td>
+    </tr>
+    <tr>
+        <th>Plan</th>
+        <td>@Model.Plan?.PlanName</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td><strong>@Model.Status</strong></td>
+    </tr>
+    <tr>
+        <th>Feasibility</th>
+        <td>@(Model.IsFeasible ? "Yes" : "Pending")</td>
+    </tr>
+</table>
+
+<a href="@Url.Action("Create", "Order")" class="btn btn-primary">Place New Order</a>
+        </div>
+    </div>
+
+
+
+</div>

@@ -1,0 +1,102 @@
+﻿@* @model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.City> *@
+
+@* @{ *@
+@*     ViewData["Title"] = "Index"; *@
+@*     Layout = "/Views/Shared/Admin_Layout.cshtml"; *@
+@* } *@
+
+
+@* <div class="main-panel"> *@
+
+
+@*     <div class="row"> *@
+@*         <div class="col-12 " style="text-align: center;margin: auto;"> *@
+@* <h1>Index</h1> *@
+
+@* <p> *@
+@*     <a asp-action="Create">Create New</a> *@
+@* </p> *@
+@* <table class="table"> *@
+@*     <thead> *@
+@*         <tr> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.CityName) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.CityCode) *@
+@*             </th> *@
+@*             <th></th> *@
+@*         </tr> *@
+@*     </thead> *@
+@*     <tbody> *@
+@* @foreach (var item in Model) { *@
+@*         <tr> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.CityName) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.CityCode) *@
+@*             </td> *@
+@*             <td> *@
+@*                 <a asp-action="Edit" asp-route-id="@item.CityId">Edit</a> | *@
+@*                 <a asp-action="Details" asp-route-id="@item.CityId">Details</a> | *@
+@*                 <a asp-action="Delete" asp-route-id="@item.CityId">Delete</a> *@
+@*             </td> *@
+@*         </tr> *@
+@* } *@
+@*     </tbody> *@
+@* </table> *@
+@*         </div> *@
+@*     </div> *@
+
+
+
+@* </div> *@
+@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.City>
+
+@{
+    ViewData["Title"] = "City Index";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12" style="text-align: center; margin: auto;">
+            <h1>City List</h1>
+
+            <form asp-action="Index" method="get" class="form-inline mb-3">
+                <input type="text" name="searchString" value="@Context.Request.Query["searchString"]" class="form-control mr-2" placeholder="Search city name or code" />
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a asp-action="Index" class="btn btn-secondary ml-2">Reset</a>
+            </form>
+
+            <p>
+                <a asp-action="Create" class="btn btn-success">Create New</a>
+            </p>
+
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.First().CityName)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().CityCode)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.CityName</td>
+                            <td>@item.CityCode</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.CityId">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.CityId">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.CityId">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

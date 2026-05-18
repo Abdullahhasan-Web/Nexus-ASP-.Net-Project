@@ -1,0 +1,287 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.viewModels.PlansAndFeedbackViewModel
+@{
+    ViewData["Title"] = "Products";
+    Layout = "/Views/Shared/Customer_Layout.cshtml";
+}
+<style>
+    .add-to-cart-form {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.3s ease, bottom 0.3s ease;
+    }
+
+    .product-card:hover .add-to-cart-form {
+        opacity: 1;
+        bottom: 25px;
+    }
+</style>
+<style>
+    .product-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .product-card .card-body {
+            padding: 15px;
+            background-color: #fff;
+        }
+
+    .add-to-cart-form {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.4s ease, bottom 0.4s ease;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 8px 16px;
+        border-radius: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card:hover .add-to-cart-form {
+        opacity: 1;
+        bottom: 30px;
+    }
+
+    .add-to-cart-form button {
+        background-color:  #702FFF;
+        border: none;
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+
+        .add-to-cart-form button:hover {
+            background-color: #705FFF;
+        }
+</style>
+<div class="page-content bg-white">
+    <!-- Banner  -->
+    <div class="ic-bnr-inr ic-bnr-inr-md style-1 overlay-black-middle" style="background-image:url('/Frontend/images/banner/bnr10.jpg');">
+        <div class="container">
+            <div class="ic-bnr-inr-entry">
+                <h1>Our Services</h1>
+                <!-- Breadcrumb Row -->
+                <nav aria-label="breadcrumb" class="breadcrumb-row">
+                    <ul class="breadcrumb">
+
+                        <li class="breadcrumb-item active" aria-current="page">Services</li>
+                    </ul>
+                </nav>
+                <!-- Breadcrumb Row End -->
+            </div>
+        </div>
+    </div>
+    <!-- Banner End -->
+
+
+    <section class="content-inner-2 bg-gray half-shape-bottom-w">
+        <div class="container-fluid">
+            <div class="section-head text-center style-1 wow fadeInUp" data-wow-delay="1.0s">
+                <span class="sub-title">Our Services</span>
+                <h2 class="title">Latest Internet Packages</h2>
+            </div>
+            <div class="swiper-container portfoilo-slider">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="ic-box style-1 secondary m-b40 wow fadeInUp" data-wow-duration="2s" data-wow-delay="0.2s">
+                            <div class="ic-media height-md" style="background-image:url('/Frontend/images/plans/Broadband\ Internet\ Services.avif');"></div>
+                            <div class="ic-info">
+                                <h4 class="title"><a href="portfolio-details.html">Broadband Internet</a></h4>
+                                <p class="ic-join m-b0">Buy Plans <span><i class="fa-solid fa-arrow-down"></i></span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="ic-box style-1 secondary m-b40 wow fadeInUp" data-wow-duration="2s" data-wow-delay="0.2s">
+                            <div class="ic-media height-md" style="background-image:url('/Frontend/images/plans/Dial-Up\ Internet\ Services.avif');"></div>
+                            <div class="ic-info">
+                                <h4 class="title"><a href="portfolio-details.html">Dial-Up Internet</a></h4>
+                                <p class="ic-join m-b0">Buy Plans <span><i class="fa-solid fa-arrow-down"></i></span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="ic-box style-1 secondary m-b40 wow fadeInUp" data-wow-duration="2s" data-wow-delay="0.2s">
+                            <div class="ic-media height-md" style="background-image:url('/Frontend/images/plans/Landline\ Telephone\ Services.avif');"></div>
+                            <div class="ic-info">
+                                <h4 class="title"><a href="portfolio-details.html">Landline Telephone</a></h4>
+                                <p class="ic-join m-b0">Buy Plans <span><i class="fa-solid fa-arrow-down"></i></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination style-1 m-t10 m-sm-t0 text-center"></div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="content-inner">
+        <div class="container">
+            <div class="section-head text-center wow fadeInUp style-1" data-wow-delay="1s">
+                <span class="sub-title">Our Services</span>
+                <h2 class="title">Provide Best Services</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="icon-bx-wraper style-4 m-b30">
+                        <div class="icon-lg m-b20">
+                            <img src="/Frontend/images/icon-img/ico-7.png" alt="">
+                        </div>
+                        <div class="icon-content">
+                            <h4 class="ic-title m-b10"><a href="services-details.html">Broadband Internet Services</a></h4>
+                            <p>Broadband Internet Services provide high-speed connectivity that allows users to stream videos, download files, and browse the web seamlessly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="icon-bx-wraper style-4 m-b30">
+                        <div class="icon-lg m-b20">
+                            <img src="/Frontend/images/icon-img/ico-8.png" alt="">
+                        </div>
+                        <div class="icon-content">
+                            <h4 class="ic-title m-b10"><a href="services-details.html">Landline Telephone Services</a></h4>
+                            <p>Landline Telephone Services offer reliable and clear voice communication through wired connections, often preferred for their consistent signal quality and security.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="icon-bx-wraper style-4 m-b30">
+                        <div class="icon-lg m-b20">
+                            <img src="/Frontend/images/icon-img/ico-9.png" alt="">
+                        </div>
+                        <div class="icon-content">
+                            <h4 class="ic-title m-b10"><a href="services-details.html">Dial-Up Internet Services</a></h4>
+                            <p>Dial-Up Internet Services connect users to the internet through a standard telephone line using a modem. While significantly slower than modern broadband connections, dial-up was once the most common form of internet access.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="icon-bx-wraper style-4 m-b30">
+                        <div class="icon-lg m-b20">
+                            <img src="/Frontend/images/icon-img/ico-10.png" alt="">
+                        </div>
+                        <div class="icon-content">
+                            <h4 class="ic-title m-b10"><a href="services-details.html">Connection Setup & Technical Support</a></h4>
+                            <p>Connection setup and technical support are essential services provided to ensure customers experience a smooth and reliable connection.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <div class="content-inner">
+        <div class="row m-0">
+            <h2>All Products</h2>
+            @foreach (var product in Model.products)
+            {
+                <div class="col-md-4">
+                    <div class="card product-card" style="overflow:hidden; position:relative;">
+                        <img src="~/products/@product.ImagePath" class="card-img-top" alt="@product.ProductName"  style="height:250px;" />
+                        <div class="card-body justify-content-between">
+                            <h5 class="card-title">@product.ProductName</h5>
+                            <p class="card-text">@product.Description</p>
+                            <p class="card-text">@product.Price</p>
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="add-to-cart-form">
+                                <input type="hidden" name="productId" value="@product.ProductId" />
+                                <button type="submit" class="btn-outline-primary btn-sm">Add To Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+
+
+
+    <section class="content-inner bg-gray">
+        <div class="container">
+            <div class="section-head text-center style-1 wow fadeInUp" data-wow-delay="1s">
+                <span class="sub-title">Our Offer Plans</span>
+                <h2 class="title">Our Internet Services Plans</h2>
+            </div>
+            <div class="row">
+                @foreach (var item in Model.Plans)
+
+                {
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="1s">
+                        <div class="pricingtable-wrapper style-2 box-hover m-b30">
+                            <div class="pricingtable-inner">
+                                <div class="pricingtable-title">@Html.DisplayFor(modelItem => item.PlanName)</div>
+                                <div class="pricingtable-title">@Html.DisplayFor(modelItem => item.PlanType)</div>
+                                <div class="pricingtable-bx">
+                                    <h2 class="pricingtable-price">$@Html.DisplayFor(modelItem => item.SpeedOrRate)</h2>
+                                    <span class="pricingtable-type">@Html.DisplayFor(modelItem => item.Duration)</span>
+                                </div>
+                                <ul class="pricingtable-features">
+                                    <li>Basic Internet Speed</li>
+                                    <li>Standard Customer Support</li>
+                                    <li>Limited Data</li>
+                                    <li class="disabled">Advanced Security Features</li>
+                                    <li class="disabled">Reliable Connectivity</li>
+                                    <li class="disabled">Essential Security</li>
+
+                                </ul>
+                                <div class="pricingtable-footer">
+                                    <a href="pricing.html" class="btn btn-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* <tr>
+                        <td>@Html.DisplayFor(modelItem => item.PlanName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.PlanType)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SpeedOrRate)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Duration)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SecurityDeposit)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.PlanId">Edit</a> |
+                            <a asp-action="Details" asp-route-id="@item.PlanId">Details</a> |
+                            <a asp-action="Delete" asp-route-id="@item.PlanId">Delete</a>
+                        </td>
+                    </tr> *@
+                }
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+</div>

@@ -1,0 +1,165 @@
+﻿@* @model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Vendor> *@
+
+@* @{ *@
+@*     ViewData["Title"] = "Index"; *@
+@*     Layout = "/Views/Shared/Admin_Layout.cshtml"; *@
+
+@* } *@
+@* <div class="main-panel"> *@
+
+
+@*     <div class="row"> *@
+@*         <div class="col-12 " style="text-align: center;margin: auto;"> *@
+@* <h1>Index</h1> *@
+
+@* <p> *@
+@*     <a asp-action="Create">Create New</a> *@
+@* </p> *@
+@* <table class="table"> *@
+@*     <thead> *@
+@*         <tr> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.VendorName) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.ContactPerson) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.ContactNumber) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Email) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Address) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.City) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Country) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Website) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.VendorType) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.IsActive) *@
+@*             </th> *@
+@*             <th></th> *@
+@*         </tr> *@
+@*     </thead> *@
+@*     <tbody> *@
+@* @foreach (var item in Model) { *@
+@*         <tr> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.VendorName) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.ContactPerson) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.ContactNumber) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Email) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Address) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.City) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Country) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Website) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.VendorType) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.IsActive) *@
+@*             </td> *@
+@*             <td> *@
+@*                 <a asp-action="Edit" asp-route-id="@item.VendorId">Edit</a> | *@
+@*                 <a asp-action="Details" asp-route-id="@item.VendorId">Details</a> | *@
+@*                 <a asp-action="Delete" asp-route-id="@item.VendorId">Delete</a> *@
+@*             </td> *@
+@*         </tr> *@
+@* } *@
+@*     </tbody> *@
+@* </table> *@
+@*         </div> *@
+@*     </div> *@
+
+
+
+@* </div> *@
+@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Vendor>
+
+@{
+    ViewData["Title"] = "Vendor List";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12" style="text-align: center; margin: auto;">
+            <h2>Vendors</h2>
+
+            <form asp-action="Index" method="get" class="form-inline mb-3">
+                <input type="text" name="searchString" value="@Context.Request.Query["searchString"]" class="form-control mr-2" placeholder="Search vendors..." />
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a asp-action="Index" class="btn btn-secondary ml-2">Reset</a>
+            </form>
+
+            <p>
+                <a asp-action="Create" class="btn btn-success">Create New</a>
+            </p>
+
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model[0].VendorName)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].ContactPerson)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].ContactNumber)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].Email)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].City)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].Country)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].IsActive)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.VendorName</td>
+                            <td>@item.ContactPerson</td>
+                            <td>@item.ContactNumber</td>
+                            <td>@item.Email</td>
+                            <td>@item.City</td>
+                            <td>@item.Country</td>
+                            <td>@item.IsActive</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.VendorId">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.VendorId">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.VendorId">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="text-center">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = Context.Request.Query["searchString"] }))
+            </div>
+        </div>
+    </div>
+</div>

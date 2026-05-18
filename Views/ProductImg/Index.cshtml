@@ -1,0 +1,80 @@
+﻿
+@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Product>
+@{
+	ViewData["Title"] = "Product Inventory";
+	Layout = "/Views/Shared/Admin_Layout.cshtml";
+
+	var currentPage = (int)(ViewData["CurrentPage"] ?? 1);
+	var totalPages = (int)(ViewData["TotalPage"] ?? 1);
+	var searchTerm = (string)(ViewData["SearchTerm"] ?? "");
+}
+
+<div class="main-panel">
+	<div class="row">
+		<div class="col-12 text-center">
+			<h2>Product Inventory</h2>
+			<p>
+				<a asp-action="Create" class="btn btn-success">Add New Product</a>
+			</p>
+
+			<!-- Search -->
+			<form method="get" asp-action="Index" class="form-inline mb-3 justify-content-center">
+				<input type="text" name="searchTerm" value="@searchTerm" class="form-control mr-2" placeholder="Search products..." />
+				<button type="submit" class="btn btn-primary">Search</button>
+			</form>
+
+			<!-- Table -->
+			<table class="table table-bordered table-striped">
+				<thead class="thead-dark">
+					<tr>
+						<th>Image</th>
+						<th>Name</th>
+						<th>Description</th>
+						<th>Vendor</th>
+						<th>Stock</th>
+						<th>Price</th>
+						<th style="width: 160px;">Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						<tr>
+							<td>
+								@if (!string.IsNullOrEmpty(item.ImagePath))
+								{
+									<img src="@Url.Content("~/products/" + item.ImagePath)" width="80" class="img-thumbnail" />
+								}
+								else
+								{
+									<span class="text-muted">No image</span>
+								}
+							</td>
+							<td>@item.ProductName</td>
+							<td>@item.Description</td>
+							<td>@item.Vendor?.VendorName</td>
+							<td>@item.StockCount</td>
+							<td>@item.Price.ToString("C")</td>
+							<td>
+								<a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-primary">Edit</a>
+								<a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">Delete</a>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+
+			<!-- Pagination -->
+			<nav aria-label="Page navigation">
+				<ul class="pagination justify-content-center">
+					@for (int i = 1; i <= totalPages; i++)
+					{
+						<li class="page-item @(i == currentPage ? "active" : "")">
+							<a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-searchTerm="@searchTerm">@i</a>
+						</li>
+					}
+				</ul>
+			</nav>
+		</div>
+	</div>
+</div>

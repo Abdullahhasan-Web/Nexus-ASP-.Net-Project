@@ -1,0 +1,70 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Plan
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+
+}
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+
+<h1>Create</h1>
+
+<h4>Plan</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="PlanName" class="control-label"></label>
+                <input asp-for="PlanName" class="form-control" />
+                <span asp-validation-for="PlanName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlanType" class="control-label"></label>
+                <input asp-for="PlanType" class="form-control" />
+                <span asp-validation-for="PlanType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SpeedOrRate" class="control-label"></label>
+                <input asp-for="SpeedOrRate" class="form-control" />
+                <span asp-validation-for="SpeedOrRate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Duration" class="control-label"></label>
+                <input asp-for="Duration" class="form-control" />
+                <span asp-validation-for="Duration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SecurityDeposit" class="control-label"></label>
+                <input asp-for="SecurityDeposit" class="form-control" />
+                <span asp-validation-for="SecurityDeposit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+        </div>
+    </div>
+
+
+
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,57 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Customer
+
+@{
+    ViewData["Title"] = "Create Customer";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+
+<div class="pagetitle"> 
+       <h1>Create Customer</h1> 
+     </div> 
+
+     <section class="section"> 
+         <div class="container"> 
+             <form asp-action="Create" method="post"> 
+               
+
+                 <div class="mb-3"> 
+                     <label class="form-label">Name</label> 
+                     <input type="text" class="form-control" asp-for="Name" /> 
+                     <span asp-validation-for="Name" class="text-danger"></span> 
+                 </div> 
+
+                 <div class="mb-3"> 
+                     <label class="form-label">Email</label> 
+                     <input type="email" class="form-control" asp-for="Email" />
+                     <span asp-validation-for="Email" class="text-danger"></span> 
+                 </div> 
+
+                 <div class="mb-3"> 
+                     <label class="form-label">Role</label> 
+                     <select asp-for="Role" class="form-control" asp-items="@(ViewData["Roles"] as SelectList)"></select> 
+                 </div> 
+
+                 <div class="mb-3"> 
+                     <label class="form-label">Password</label> 
+                     <input type="password" class="form-control" asp-for="PasswordHash" /> 
+                     <span asp-validation-for="PasswordHash" class="text-danger"></span> 
+                 </div> 
+
+                 <button type="submit" class="btn btn-outline-success">Create</button> 
+                 <a asp-action="Index" class="btn btn-secondary">Cancel</a> 
+                 </form>
+         </div> 
+     </section> 
+
+        </div>
+    </div>
+
+
+
+</div>

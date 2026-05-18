@@ -1,0 +1,94 @@
+﻿@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Order>
+
+@{
+    ViewData["Title"] = "All Orders - Admin";
+    Layout = "/Views/Shared/Technical_Layout.cshtml";
+
+}
+<div class="main-panel">
+
+
+    <div class="row">
+        <div class="col-12 " style="text-align: center;margin: auto;">
+<h2>@ViewData["Title"]</h2>
+            <form method="get" asp-action="Index" class="form-inline mb-3"> <input type="text" name="searchString" class="form-control mr-2" value="@ViewBag.SearchString" placeholder="Search orders..." /> <button type="submit" class="btn btn-primary">Search</button> </form>
+            @if (Model.Any())
+{
+    <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Order Code</th>
+                <th>Customer Name</th>
+                <th>Connection Type</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Is Feasible</th>
+                <th>Order Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.OrderCode</td>
+                    <td>@order.Customer?.Name</td>
+                    <td>@order.ConnectionType</td>
+                    <td>@order.Plan?.PlanName</td>
+                    <td>@order.Status</td>
+                    <td>@(order.IsFeasible ? "Yes" : "No")</td>
+                    <td>@order.OrderDate.ToShortDateString()</td>
+                                <td>
+                                    
+                                    <div class="btn-group">
+                                        <form asp-action="UpdateStatus" asp-route-id="@order.OrderId" method="post" style="display:inline;">
+                                            <input type="hidden" name="status" value="Approved" />
+                                            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                        </form>
+                                        <form asp-action="UpdateStatus" asp-route-id="@order.OrderId" method="post" style="display:inline;">
+                                            <input type="hidden" name="status" value="Rejected" />
+                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                        </form>
+                                        <form asp-action="UpdateStatus" asp-route-id="@order.OrderId" method="post" style="display:inline;">
+                                            <input type="hidden" name="status" value="Pending" />
+                                            <button type="submit" class="btn btn-sm btn-secondary">Pending</button>
+                                        </form>
+                                    </div>
+                                </td>
+
+                                <td>
+                                   
+                                    <form asp-action="ToggleFeasibility" asp-route-id="@order.OrderId" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-warning">Toggle</button>
+                                    </form>
+                                </td>
+
+
+                </tr>
+            }
+        </tbody>
+    </table>
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav>
+                        <ul class="pagination">
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-searchString="@ViewBag.SearchString">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+}
+else
+{
+    <p>No orders found.</p>
+}
+        </div>
+    </div>
+
+
+
+</div>

@@ -1,0 +1,27 @@
+﻿@model List<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Checkout>
+
+<div class="container mt-4">
+    <h2>Your Orders</h2>
+
+    @foreach (var checkout in Model)
+    {
+        <div class="card my-3">
+            <div class="card-body">
+                <p><strong>Order Code:</strong> @checkout.Order?.OrderCode</p>
+                <p><strong>Status:</strong> @checkout.Order?.Status</p>
+
+                <form method="get" asp-controller="Checkout" asp-action="GenerateBill" target="_blank">
+                    <input type="hidden" name="orderId" value="@checkout.Order?.OrderId" />
+                    <button type="submit" class="btn btn-primary">Generate Bill (PDF)</button>
+                </form>
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No orders found.
+        </div>
+    }
+</div>

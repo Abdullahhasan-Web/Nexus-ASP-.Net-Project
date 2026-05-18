@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\NEXUS SERVICE MARKETING SYSTEM.props" />
+</Project>

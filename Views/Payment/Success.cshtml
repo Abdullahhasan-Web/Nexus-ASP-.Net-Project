@@ -1,0 +1,14 @@
+﻿@model PaymentMethod.Models.PaymentTransaction
+
+<div class="container mt-5">
+    <h2>Payment Successful 🎉</h2>
+    <ul>
+        <li><strong>Name:</strong> @Model.CustomerName</li>
+        <li><strong>Email:</strong> @Model.CustomerEmail</li>
+        <li><strong>Account ID:</strong> @Model.AccountId</li>
+        <li><strong>Amount:</strong> @(Model.Amount / 100.0M):C</li>
+        <li><strong>Description:</strong> @Model.Description</li>
+        <li><strong>Status:</strong> @Model.Status</li>
+        <li><strong>Paid On:</strong> @Model.PaymentDate.ToString("g")</li>
+    </ul>
+</div>

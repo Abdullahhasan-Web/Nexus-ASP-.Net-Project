@@ -1,0 +1,138 @@
+﻿@* @model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.RetailShop> *@
+
+@* @{ *@
+@*     Layout = "/Views/Shared/Admin_Layout.cshtml"; *@
+@*     ViewData["Title"] = "Index"; *@
+@* } *@
+@* <div class="main-panel"> *@
+
+
+@*     <div class="row"> *@
+@*         <div class="col-12 " style="text-align: center;margin: auto;"> *@
+@* <h1>Index</h1> *@
+
+@* <p> *@
+@*     <a asp-action="Create">Create New</a> *@
+@* </p> *@
+@* <table class="table"> *@
+@*     <thead> *@
+@*         <tr> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.ShopName) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Address) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.ContactNumber) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Email) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.City) *@
+@*             </th> *@
+@*             <th></th> *@
+@*         </tr> *@
+@*     </thead> *@
+@*     <tbody> *@
+@* @foreach (var item in Model) { *@
+@*         <tr> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.ShopName) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Address) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.ContactNumber) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Email) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.City.CityCode) *@
+@*             </td> *@
+@*             <td> *@
+@*                 <a asp-action="Edit" asp-route-id="@item.RetailShopId">Edit</a> | *@
+@*                 <a asp-action="Details" asp-route-id="@item.RetailShopId">Details</a> | *@
+@*                 <a asp-action="Delete" asp-route-id="@item.RetailShopId">Delete</a> *@
+@*             </td> *@
+@*         </tr> *@
+@* } *@
+@*     </tbody> *@
+@* </table> *@
+@*         </div> *@
+@*     </div> *@
+
+
+
+@* </div> *@
+@model IPagedList<NEXUS_SERVICE_MARKETING_SYSTEM.Models.RetailShop>
+@using X.PagedList.Mvc.Core
+@using X.PagedList
+@{
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+    ViewData["Title"] = "Retail Shop Index";
+}
+
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12" style="margin: auto; text-align: center;">
+            <h1>Retail Shops</h1>
+
+            <!-- Search Form -->
+            <form asp-action="Index" method="get" class="form-inline justify-content-center mb-3">
+                <input type="text" name="searchString" value="@ViewBag.CurrentFilter" class="form-control mr-2" placeholder="Search..." />
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <p>
+                <a asp-action="Create" class="btn btn-success">Create New</a>
+            </p>
+
+            <!-- Data Table -->
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model[0].ShopName)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].Address)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].ContactNumber)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].Email)</th>
+                        <th>@Html.DisplayNameFor(model => model[0].City.CityCode)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ShopName</td>
+                                <td>@item.Address</td>
+                                <td>@item.ContactNumber</td>
+                                <td>@item.Email</td>
+                                <td>@item.City.CityCode</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.RetailShopId">Edit</a> |
+                                    <a asp-action="Details" asp-route-id="@item.RetailShopId">Details</a> |
+                                    <a asp-action="Delete" asp-route-id="@item.RetailShopId">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6">No records found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            
+        </div>
+    </div>
+</div>

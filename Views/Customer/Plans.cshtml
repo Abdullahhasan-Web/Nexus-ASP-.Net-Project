@@ -1,0 +1,37 @@
+﻿@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Plan>
+
+<section class="content-inner bg-gray">
+    <div class="container">
+        <div class="section-head text-center style-1 wow fadeInUp" data-wow-delay="1s">
+            <span class="sub-title">Our Offer Plans</span>
+            <h2 class="title">Our Internet Services Plans</h2>
+        </div>
+        <div class="row">
+            @foreach (var plan in Model)
+            {
+                <div class="col-lg-4 wow fadeInUp" data-wow-delay="1s">
+                    <div class="pricingtable-wrapper style-2 box-hover m-b30">
+                        <div class="pricingtable-inner @(plan.PlanName == "Business" ? "active" : "")">
+                            <div class="pricingtable-title">@plan.PlanName</div>
+                            <div class="pricingtable-bx">
+                                <h2 class="pricingtable-price">$@plan.Price</h2>
+                                <span class="pricingtable-type">Per @plan.Duration</span>
+                            </div>
+                            <ul class="pricingtable-features">
+                                <li>@plan.SpeedOrRate</li>
+                                <li>Customer Support Included</li>
+                                <li>Data Limits Applied</li>
+                                <li class="@(plan.SecurityDeposit > 0 ? "" : "disabled")">Security Deposit: $@plan.SecurityDeposit</li>
+                                <li>Standard Connectivity</li>
+                                <li class="disabled">Extra Add-ons</li>
+                            </ul>
+                            <div class="pricingtable-footer">
+                                <a href="@Url.Action("Details", "Plans", new { id = plan.PlanId })" class="btn btn-primary">Get Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,78 @@
+﻿@model X.PagedList.IPagedList<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Employee>
+@using X.PagedList.Mvc.Core
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Employee List";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+}
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12 text-center">
+<h1>Employee List</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+
+<!-- 🔍 Filter & Search Form -->
+<form asp-action="Index" method="get" class="form-inline mb-3">
+    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control mr-2" placeholder="Search by name/email..." />
+
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
+<!-- 📋 Employee Table -->
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model[0].FullName)</th>
+            <th>@Html.DisplayNameFor(model => model[0].Username)</th>
+            <th>@Html.DisplayNameFor(model => model[0].PasswordHash)</th>
+            <th>@Html.DisplayNameFor(model => model[0].Email)</th>
+            <th>@Html.DisplayNameFor(model => model[0].ContactNumber)</th>
+            <th>@Html.DisplayNameFor(model => model[0].Role)</th>
+            <th>@Html.DisplayNameFor(model => model[0].IsActive)</th>
+            <th>@Html.DisplayNameFor(model => model[0].RetailShop)</th>
+            <th>@Html.DisplayNameFor(model => model[0].CreatedAt)</th>
+            <th>@Html.DisplayNameFor(model => model[0].LastLogin)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Username)</td>
+                <td>@Html.DisplayFor(modelItem => item.PasswordHash)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.ContactNumber)</td>
+                <td>@Html.DisplayFor(modelItem => item.Role)</td>
+                <td>@Html.DisplayFor(modelItem => item.IsActive)</td>
+                <td>@(item.RetailShop?.ShopName ?? "N/A")</td>
+                <td>@(item.CreatedAt?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                <td>@item.LastLogin?.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+        </div>
+    </div>
+</div>
+
+
+<!-- 📄 Pagination Controls -->
+<div class="d-flex justify-content-center mt-4">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new
+        {
+            page,
+            searchString = ViewData["CurrentFilter"],
+            roleFilter = ViewData["CurrentRole"]
+        }))
+</div>

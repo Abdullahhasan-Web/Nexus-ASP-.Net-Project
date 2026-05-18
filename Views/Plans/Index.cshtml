@@ -1,0 +1,138 @@
+﻿@* @model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Plan> *@
+
+@* @{ *@
+@*     ViewData["Title"] = "Index"; *@
+@*     Layout = "/Views/Shared/Admin_Layout.cshtml"; *@
+
+@* } *@
+@* <div class="main-panel"> *@
+
+
+@*     <div class="row"> *@
+@*         <div class="col-12 " style="text-align: center;margin: auto;"> *@
+@* <h1>Index</h1> *@
+
+@* <p> *@
+@*     <a asp-action="Create">Create New</a> *@
+@* </p> *@
+@* <table class="table"> *@
+@*     <thead> *@
+@*         <tr> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.PlanName) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.PlanType) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.SpeedOrRate) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Price) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.Duration) *@
+@*             </th> *@
+@*             <th> *@
+@*                 @Html.DisplayNameFor(model => model.SecurityDeposit) *@
+@*             </th> *@
+@*             <th></th> *@
+@*         </tr> *@
+@*     </thead> *@
+@*     <tbody> *@
+@* @foreach (var item in Model) { *@
+@*         <tr> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.PlanName) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.PlanType) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.SpeedOrRate) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Price) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.Duration) *@
+@*             </td> *@
+@*             <td> *@
+@*                 @Html.DisplayFor(modelItem => item.SecurityDeposit) *@
+@*             </td> *@
+@*             <td> *@
+@*                 <a asp-action="Edit" asp-route-id="@item.PlanId">Edit</a> | *@
+@*                 <a asp-action="Details" asp-route-id="@item.PlanId">Details</a> | *@
+@*                 <a asp-action="Delete" asp-route-id="@item.PlanId">Delete</a> *@
+@*             </td> *@
+@*         </tr> *@
+@* } *@
+@*     </tbody> *@
+@* </table> *@
+@*         </div> *@
+@*     </div> *@
+
+
+
+@* </div> *@
+
+@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Plan>
+
+@{
+    ViewData["Title"] = "Plans";
+    Layout = "/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12" style="text-align: center;margin: auto;">
+
+            <h1>Plans</h1>
+
+            <form asp-action="Index" method="get">
+                <div class="form-group">
+                    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search by Plan Name or Type" style="width:300px;display:inline-block;margin-bottom:10px;" />
+                    <input type="submit" value="Search" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Reset</a>
+                </div>
+            </form>
+
+            <p>
+                <a asp-action="Create" class="btn btn-success">Create New</a>
+            </p>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.First().PlanName)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().PlanType)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().SpeedOrRate)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Price)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Duration)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().SecurityDeposit)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.PlanName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.PlanType)</td>
+                            <td>@Html.DisplayFor(modelItem => item.SpeedOrRate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Duration)</td>
+                            <td>@Html.DisplayFor(modelItem => item.SecurityDeposit)</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.PlanId">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.PlanId">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.PlanId">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,135 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Contact
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "/Views/Shared/Customer_Layout.cshtml";
+
+}
+
+<div class="page-content bg-white">
+    <!-- Banner  -->
+    <div class="ic-bnr-inr ic-bnr-inr-md style-1 overlay-black-middle" style="background-image:url('/Frontend/images/banner/bnr16.jpg');">
+        <div class="container">
+            <div class="ic-bnr-inr-entry">
+                <h1>Contact Us</h1>
+                <!-- Breadcrumb Row -->
+                <nav aria-label="breadcrumb" class="breadcrumb-row">
+                    <ul class="breadcrumb">
+
+                        <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+                    </ul>
+                </nav>
+                <!-- Breadcrumb Row End -->
+            </div>
+        </div>
+    </div>
+    <!-- Banner End -->
+    <section class="content-inner-2">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 order-lg-0 order-2 align-self-end">
+                    <div class="ic-media text-center">
+                        <img src="/Frontend/images/about/pic2.png" class="img-fluid w-auto" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-head style-1">
+                        <h5 class="sub-title">Get In Touch</h5>
+                        <h2 class="title">Need Any Help For Internet Service</h2>
+                    </div>
+                    <div class="widget widget_getintuch style-1 p-0 bg-white">
+                        <ul>
+                            <li>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Karachi , Korangi 1/5 <br>Sector 32/A Plot No 963</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-phone-volume"></i>
+
+                                <span><a href="tel:+4733378901">+92 3248384603</a><br><a href="tel:+4733378901">+92 373189401</a></span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-envelopes-bulk"></i>
+
+                                <span>m.huzaifa14441@gmail.com <br>services@example.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-area1">
+                <div class="section-head style-1 text-center">
+                    <h5 class="sub-title">Stay Connected</h5>
+                    <h2 class="title">Contact Us</h2>
+                </div>
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
+                <form method="post" asp-controller="Contact" asp-action="Create" class="ic-form icForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" class="form-control" value="Contact">              
+                    <div class="row sp10">
+                        <div class="col-lg-4">
+                            <div class="input-group">
+                                <input asp-for="FullName" class="form-control"  placeholder="Full Name">
+                                <span asp-validation-for="FullName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="input-group">
+                                <input asp-for="Email" class="form-control"  placeholder="Email Adress">
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="input-group">
+                                <input asp-for="PhoneNumber" class="form-control"  placeholder="Phone No.">
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-12"> 
+                            <div class="input-group">
+                                <textarea asp-for ="Message" rows="5" class="form-control">Message</textarea>
+                                <span asp-validation-for="Message" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 text-center">
+                            <button type="submit" class="btn btn-primary">SUBSCRIBE NOW</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="map-iframe style-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d227748.3825624477!2d75.65046970649679!3d26.88544791796718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4adf4c57e281%3A0xce1c63a0cf22e09!2sJaipur%2C+Rajasthan!5e0!3m2!1sen!2sin!4v1500819483219"
+                    class="align-self-stretch radius-sm" style="border:0; width:100%; min-height:100%;" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section class="content-inner-3 bg-secondary" style="background-image:url('/Frontend/images/background/pic2.png');    background-size: cover; background-repeat: no-repeat;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="section-head style-1">
+                        <span class="sub-title text-white">Start Now</span>
+                        <h2 class="title text-white">We Deliver The Best Customer Experience</h2>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-lg-end text-start align-self-center m-b30">
+                    <a class="btn btn-primary" href="javascript:void(0);">Get Started Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        console.log("Contact form JS loaded");
+    </script>
+}

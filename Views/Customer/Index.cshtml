@@ -1,0 +1,446 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.viewModels.PlansAndFeedbackViewModel
+
+@{
+    Layout = "/Views/Shared/Customer_Layout.cshtml";
+}
+<div class="page-content bg-white">
+    <!-- Slider -->
+    <div class="banner-two">
+        <video autoplay loop class="banner-two-bg" muted>
+            <source src="/Frontend/images/video/video01.mp4">
+        </video>
+        <div class="container">
+            <div class="banner-inner">
+                <div class="row align-items-center">
+                    <div class="col-md-7 m-b30">
+                        <div class="banner-content">
+                            <span class="wow fadeInUp sub-title text-primary" data-wow-delay=".5s">WELCOME TO Nexus Communication System</span>
+                            <h1 class="wow fadeInUp m-b20" data-wow-delay="1s">Experience Lightning Fast Internet At Home</h1>
+                            <p class="wow fadeInUp m-b30" data-wow-delay="1.5s">$29.99 / Per Month</p>
+                            <a href="services.html" class="wow fadeInUp btn btn-primary" data-wow-delay="2.5s">Get Start</a>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-5 m-b30">
+                        <div class="video-bx style-3">
+                            <div class="video-btn">
+                                <a href="" class="popup-youtub"><i class="fa-regular fa-face-smile " style="color: #702FFF;"></i></a>
+                            </div>
+                            <span class="video-text">Start Now</span>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="">
+        <div class="container">
+            <div class="service-area">
+                <div class="row">
+                    <div class="col-lg-6 m-b30">
+                        <div class="section-head wow fadeInUp style-1" data-wow-delay="1s">
+                            <span class="sub-title">Our Services</span>
+                            <h2 class="title">Provide Best Services</h2>
+                        </div>
+                        <a href="services.html" class="btn btn-primary wow fadeInUp" data-wow-delay="1.5s">View All Services</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <div class="col-sm-6 wow fadeInUp" data-wow-duration="2s" data-wow-delay="0.2s">
+                                <div class="icon-bx-wraper style-4 m-b30">
+                                    <div class="icon-lg m-b20">
+                                        <img src="/Frontend/images/icon-img/ico-7.png" alt="">
+                                    </div>
+                                    <div class="icon-content">
+                                        <h4 class="ic-title m-b10"><a href="services-details.html">Broadband Internet Services</a></h4>
+                                        <p>High-speed internet with flexible data plans.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 wow fadeInUp" data-wow-duration="2s" data-wow-delay="0.2s">
+                                <div class="icon-bx-wraper style-4 m-b30">
+                                    <div class="icon-lg m-b20">
+                                        <img src="/Frontend/images/icon-img/ico-8.png" alt="">
+                                    </div>
+                                    <div class="icon-content">
+                                        <h4 class="ic-title m-b10"><a href="services-details.html">Landline Telephone Services</a></h4>
+                                        <p>Reliable local and STD calling with affordable plans.</p>
+                                    </div>
+                                </div>
+                            </div>
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-inner">
+        <div class="container">
+            <div class="row about-bx4">
+                <div class="col-lg-6 m-b30">
+                    <div class="ic-media">
+                        <img src="/Frontend/images/about/pic11.jpg" alt="">
+                        <div class="tax-box wow zoomIn" data-wow-delay="1.0s">
+                            <h2 class="tax-amount counter">4</h2>
+                            <span class="text">Services We Provide</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 m-b30 align-self-center">
+                    <div class="section-head style-1 wow fadeInUp" data-wow-delay="1s">
+                        <span class="sub-title">About US</span>
+                        <h2 class="title">Your Trusted Partner for Seamless Connectivity</h2>
+                    </div>
+                    <p class="m-b30 wow fadeInUp" data-wow-delay="1.5s">Welcome to Nexus Communication System, your reliable provider for high-speed internet, and broadband services. We are dedicated to delivering fast, dependable, and high-quality connectivity solutions to keep you connected.</p>
+                    <ul class="wow fadeInUp  m-b30" data-wow-delay="2.0s">
+                        <li><span><i class="fa-solid fa-signal"></i></span> High-Speed Internet</li>
+                        <li><span><i class="fa-solid fa-screwdriver-wrench"></i></span> 24/7 Customer Support</li>
+                        <li><span><i class="fa-solid fa-dollar-sign"></i></span> Competitive Pricing</li>
+                    </ul>
+                    <a href="about-us.html" class="btn btn-primary wow fadeInUp" data-wow-delay="2.5s">Get Start</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    
+
+    <section class="content-inner bg-gray">
+        <div class="container">
+            <div class="section-head text-center style-1 wow fadeInUp" data-wow-delay="1s">
+                <span class="sub-title">Our Offer Plans</span>
+                <h2 class="title">Our Internet Services Plans</h2>
+            </div>
+            <div class="row">
+                @foreach (var item in Model.Plans)
+
+                {
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="1s">
+                        <div class="pricingtable-wrapper style-2 box-hover m-b30">
+                            <div class="pricingtable-inner">
+                                <div class="pricingtable-title">@Html.DisplayFor(modelItem => item.PlanName)</div>
+                                <div class="pricingtable-title">@Html.DisplayFor(modelItem => item.PlanType)</div>
+                                <div class="pricingtable-bx">
+                                    <h2 class="pricingtable-price">$@Html.DisplayFor(modelItem => item.SpeedOrRate)</h2>
+                                    <span class="pricingtable-type">@Html.DisplayFor(modelItem => item.Duration)</span>
+                                </div>
+                                <ul class="pricingtable-features">
+                                    <li>Basic Internet Speed</li>
+                                    <li>Standard Customer Support</li>
+                                    <li>Limited Data</li>
+                                    <li class="disabled">Advanced Security Features</li>
+                                    <li class="disabled">Reliable Connectivity</li>
+                                    <li class="disabled">Essential Security</li>
+
+                                </ul>
+                                <div class="pricingtable-footer">
+                                    <a href="pricing.html" class="btn btn-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* <tr>
+                        <td>@Html.DisplayFor(modelItem => item.PlanName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.PlanType)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SpeedOrRate)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Duration)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SecurityDeposit)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.PlanId">Edit</a> |
+                            <a asp-action="Details" asp-route-id="@item.PlanId">Details</a> |
+                            <a asp-action="Delete" asp-route-id="@item.PlanId">Delete</a>
+                        </td>
+                    </tr> *@
+                }
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="half-shape-bottom-w bg-gray">
+        <div class="container">
+            <div class="clients-box style-1">
+                <div class="swiper-container clients-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="clients-logo aos-item" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="100">
+                                <img class="logo-main" src="/Frontend/images/logo/logo-gray1.png" alt="">
+                                <img class="logo-hover" src="/Frontend/images/logo/logo-black1.png" alt="">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="clients-logo aos-item" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="200">
+                                <img class="logo-main" src="/Frontend/images/logo/logo-gray2.png" alt="">
+                                <img class="logo-hover" src="/Frontend/images/logo/logo-black2.png" alt="">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="clients-logo aos-item" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="300">
+                                <img class="logo-main" src="/Frontend/images/logo/logo-gray3.png" alt="">
+                                <img class="logo-hover" src="/Frontend/images/logo/logo-black3.png" alt="">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="clients-logo aos-item" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="400">
+                                <img class="logo-main" src="/Frontend/images/logo/logo-gray4.png" alt="">
+                                <img class="logo-hover" src="/Frontend/images/logo/logo-black4.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="content-inner">
+        <div class="container">
+            <div class="row about-bx5">
+                <div class="col-lg-6 m-b30 align-self-center">
+                    <div class="ic-media">
+                        <img src="/Frontend/images/about/pic12.jpg" class="img1" alt="">
+                        <img src="/Frontend/images/about/pic13.jpg" class="img2" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-6 m-b30">
+                    <div class="section-head style-1 wow fadeInUp" data-wow-delay="1s">
+                        <span class="sub-title">FAQ</span>
+                        <h2 class="title">If You Have Any Questions</h2>
+                    </div>
+                    <div class="accordion ic-accordion style-1 wow fadeInUp" data-wow-delay="1.5s" id="aboutFaq">
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingOne">
+                                <a href="#" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#aboutOne" aria-expanded="true" aria-controls="aboutOne">
+                                    <span class="toggle-close"></span>
+                                    How can I apply for a new internet or landline connection?
+                                </a>
+                            </h4>
+                            <div id="aboutOne" class="accordion-collapse collapse show" aria-labelledby="aboutOne" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">You can apply for a new connection by logging into your customer account and visiting the “Place Order” page. Alternatively, you may visit your nearest Nexus retail shop to fill out an application form in person.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingTwo">
+                                <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#aboutTwo" aria-expanded="false" aria-controls="aboutTwo">
+                                    <span class="toggle-close"></span>
+                                    How can I check the status of my order or active connection?
+                                </a>
+                            </h4>
+                            <div id="aboutTwo" class="accordion-collapse collapse" aria-labelledby="aboutTwo" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">To check the status, go to the “Track Order” or “Connection Status” section on the website. Enter your unique Order ID (for pending orders) or Account ID (for active connections) to view the current status and any updates.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingThree">
+                                <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#aboutThree" aria-expanded="false" aria-controls="aboutTwo">
+                                    <span class="toggle-close"></span>
+                                    What happens if my location is not feasible for connection?
+                                </a>
+                            </h4>
+                            <div id="aboutThree" class="accordion-collapse collapse" aria-labelledby="aboutThree" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">If your area is not feasible, the technical team will notify you. Your order will be either canceled or placed on hold. No payment will be deducted unless the connection is successfully installed.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingFour">
+                                <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#aboutFour" aria-expanded="false" aria-controls="aboutTwo">
+                                    <span class="toggle-close"></span>
+                                    How do I view and pay my monthly bills?
+                                </a>
+                            </h4>
+                            <div id="aboutFour" class="accordion-collapse collapse" aria-labelledby="aboutFour" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">Log in to your account and go to the “Billing” section. There, you can view your current and past bills, download invoices, and make secure payments using the available options.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="content-inner-2 bg-gray half-shape-bottom-w">
+        <div class="container">
+            <div class="testimonial-wrapper">
+                <div class="row">
+                    <div class="col-lg-6 m-b0 m-md-b30">
+                        <div class="section-head style-1">
+                            <span class="sub-title">Testimonial</span>
+                            <h2 class="title">Our Client Say</h2>
+                        </div>
+                        <div class="swiper-container testimonial-swiper-2">
+                            <div class="swiper-wrapper">
+                                @foreach (var feedback in Model.Feedbacks)
+                                {
+                                    <div class="swiper-slide">
+                                        <div class="testimonial-2 m-b40 m-t20">
+                                            <div class="testimonial-info">
+                                                <div class="testimonial-text">
+                                                    <p>
+                                                        <i class="fas fa-quote-left"></i>
+                                                        @feedback.FirstName @feedback.LastName
+                                                        <i class="fas fa-quote-right"></i>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="testimonial-pic">
+                                                <img src="/Frontend/images/testimonials/pic1.jpg" alt="">
+                                                <div class="info">
+                                                    <h4 class="testimonial-name">@feedback.Message</h4>
+                                                    <p class="testimonial-name">@feedback.SubmittedAt</p>
+                                                    <span class="testimonial-position text-secondary">@feedback.Email</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="testimonial-pagination-2 d-inline-block">
+                            <div class="btn-prev swiper-button-prev"><i class="fas fa-chevron-left"></i></div>
+                            <div class="btn-next swiper-button-next"><i class="fas fa-chevron-right"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 align-self-end">
+                        <div class="ic-media">
+                            <img src="/Frontend/images/about/pic14.jpg" alt="" class="pic1">
+                            <img src="/Frontend/images/about/pic15.jpg" alt="" class="pic2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-inner">
+        <div class="container">
+            <div class="section-head style-1 text-center">
+                <span class="sub-title">Our Blog</span>
+                <h2 class="title">Latest News Feed</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-6">
+                            <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <div class="ic-media">
+                                    <a href="blog-details.html"><img src="/Frontend/images/img/img 1.jpg" alt=""></a>
+                                    <div class="ic-meta">
+                                        <ul>
+                                            <li class="post-date"><i class="fa-solid fa-calendar"></i>  7 June, 2025</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="ic-info p-t20">
+                                    <h4 class="ic-title"><a href="blog-details.html">Feasibility Check Matters</a></h4>
+                                    <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-sm-6">
+                            <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <div class="ic-media">
+                                    <a href="blog-details.html"><img src="/Frontend/images/img/img 2.webp" alt=""></a>
+                                    <div class="ic-meta">
+                                        <ul>
+                                            <li class="post-date"><i class="fa-solid fa-calendar"></i>  7 June, 2025</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="ic-info p-t20">
+                                    <h4 class="ic-title"><a href="blog-details.html">Dial-Up vs Broadband</a></h4>
+                                    <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                        <div class="ic-media">
+                            <a href="blog-details.html"><img class="img-blog" src="/Frontend/images/img/main.webp" alt=""></a>
+                            <div class="ic-meta">
+                                <ul>
+                                    <li class="post-date"><i class="fa-solid fa-calendar"></i>  7 June, 2025</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="ic-info p-t20">
+                            <h4 class="ic-title"><a href="blog-details.html">Track Your Nexus Order</a></h4>
+                            <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-6">
+                            <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <div class="ic-media">
+                                    <a href="blog-details.html"><img src="/Frontend/images/img/img 3.webp" alt=""></a>
+                                    <div class="ic-meta">
+                                        <ul>
+                                            <li class="post-date"><i class="fa-solid fa-calendar"></i>  7 June, 2025</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="ic-info p-t20">
+
+                                    <h4 class="ic-title"><a href="blog-details.html">Vendor & Equipment Insight</a></h4>
+                                    <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-sm-6">
+                            <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <div class="ic-media">
+                                    <a href="blog-details.html"><img src="/Frontend/images/img/img 4.webp" alt=""></a>
+                                    <div class="ic-meta">
+                                        <ul>
+                                            <li class="post-date"><i class="fa-solid fa-calendar"></i>  7 June, 2025</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="ic-info p-t20">
+                                    <h4 class="ic-title"><a href="blog-details.html">Manage Your Nexus Account</a></h4>
+                                    <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-inner-3 bg-secondary" style="background-image:url('/Frontend/images/background/pic2.png');    background-size: cover; background-repeat: no-repeat;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="section-head style-1">
+                        <span class="sub-title text-white">Start Now</span>
+                        <h2 class="title text-white">We Deliver The Best Customer Experience</h2>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-lg-end text-start align-self-center m-b30">
+                    <a class="btn btn-primary" href="services.html">Get Started Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

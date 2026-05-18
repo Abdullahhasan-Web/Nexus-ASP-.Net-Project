@@ -1,0 +1,123 @@
+﻿@model List<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Checkout>
+
+@{
+    ViewData["Title"] = "My Orders";
+    Layout = "/Views/Shared/Customer_Layout.cshtml";
+}
+
+<div class="page-content bg-white">
+    <!-- Banner  -->
+    <div class="ic-bnr-inr ic-bnr-inr-md style-1 overlay-black-middle" style="background-image:url('/Frontend/images/banner/bnr15.jpg');">
+        <div class="container">
+            <div class="ic-bnr-inr-entry">
+                <h1>My Orders</h1>
+                <!-- Breadcrumb Row -->
+                <nav aria-label="breadcrumb" class="breadcrumb-row">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item active" aria-current="page">My Orders</li>
+
+                    </ul>
+                </nav>
+                <!-- Breadcrumb Row End -->
+            </div>
+        </div>
+    </div>
+    <!-- Banner End -->
+
+
+<div class="container mt-5">
+  
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">You have no orders yet.</div>
+    }
+    else
+    {
+        foreach (var checkout in Model)
+        {
+            var order = checkout.Order;
+
+            <div class="card mb-4">
+                @* <div class="card-header d-flex justify-content-between"> *@
+                @*     <div> *@
+                @*         <strong>Order Code:</strong> @order.OrderCode <br /> *@
+                @*         <strong>Date:</strong> @checkout.ConfirmationDate.ToString("g") <br /> *@
+                @*         <strong>Status:</strong> @order.Status *@
+                @*     </div> *@
+                @*     @if (order.Status == "Pending") *@
+                @*     { *@
+                @*         <form asp-action="CancelOrder" method="post" onsubmit="return confirm('Are you sure you want to cancel this order?');"> *@
+                @*             <input type="hidden" name="orderId" value="@order.OrderId" /> *@
+                @*             <button class="btn btn-danger btn-sm mt-2">Cancel Order</button> *@
+                @*         </form> *@
+                @*             <!-- Generate Bill Form --> *@
+
+
+                @*             <form asp-action="ShowBill" asp-controller="Checkout" method="post"> @Html.AntiForgeryToken() <input type="hidden" name="orderId" value="@order.OrderId" /> <button class="btn btn btn-success btn-sm">Generate Bill </button> </form> *@
+
+                @*     } *@
+                @* </div> *@
+
+                    <div class="card-header d-flex justify-content-between">
+                        <div> <strong>Order Code:</strong> @order.OrderCode <br /> <strong>Date:</strong> @checkout.ConfirmationDate.ToString("g") <br /> <strong>Status:</strong> @order.Status </div>
+                        @if (order.Status == "Pending")
+                        {
+                            <div class="d-flex flex-column align-items-end">
+
+                                <!-- Cancel Order Form -->
+                                <form asp-action="CancelOrder" method="post" onsubmit="return confirm('Are you sure you want to cancel this order?');" style="margin-bottom: 5px;">
+                                    <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <button class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash-alt me-1"></i> Cancel Order
+                                    </button>
+                                </form>
+
+                                <!-- Generate Bill Form -->
+
+
+                                <form asp-action="ShowBill" asp-controller="Checkout" method="post"> @Html.AntiForgeryToken() <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <button class="btn btn-sm text-white" style="background-color: #702FFF;">
+                                        <i class="fas fa-file-invoice-dollar me-1"></i> Generate Bill
+                                    </button>
+                                </form>
+
+
+                            </div>
+                        }
+                    </div>
+
+
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Product</th>
+                                <th>Description</th>
+                                <th>Image</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in order.OrderItems)
+                            {
+                                <tr>
+                                    <td>@item.Product.ProductName</td>
+                                    <td>@item.Product.Description</td>
+                                    <td>
+                                        <img src="~/products/@item.Product.ImagePath" alt="@item.Product.ProductName" width="50" />
+                                    </td>
+                                    <td>@item.StockCount</td>
+                                    <td>@item.Price.ToString("C")</td>
+                                    <td>@(item.StockCount * item.Price).ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+</div>

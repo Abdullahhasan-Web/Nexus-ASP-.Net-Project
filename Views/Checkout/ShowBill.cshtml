@@ -1,0 +1,78 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Order
+
+@{
+	ViewData["Title"] = "Order Bill";
+	Layout = "/Views/Shared/Customer_Layout.cshtml";
+
+	// Billing calculations
+	var subtotal = Model.OrderItems.Sum(i => i.Price * i.StockCount);
+	var taxPercent = 12.24m;
+	var tax = Math.Round(subtotal * taxPercent / 100, 2);
+	var total = Math.Round(subtotal + tax, 2);
+
+	// Discount logic
+	var discountPercent = ViewBag.DiscountPercent != null ? (decimal)ViewBag.DiscountPercent : 0;
+	var discountAmount = Math.Round(subtotal * discountPercent / 100, 2);
+	var grandTotal = Math.Round(total - discountAmount, 2);
+}
+
+<div style="padding:160px 25px 160px 25px;">
+	<h2>Order Summary</h2>
+
+	<p><strong>Customer:</strong> @Model.Customer.Name</p>
+	<p><strong>Order Code:</strong> @Model.OrderCode</p>
+	<p><strong>Order Date:</strong> @Model.OrderDate.ToString("g")</p>
+
+	<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th>Product</th>
+				<th>Qty</th>
+				<th>Price</th>
+				<th>Total</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model.OrderItems)
+			{
+				<tr>
+					<td>@item.Product.ProductName</td>
+					<td>@item.StockCount</td>
+					<td>@item.Price.ToString("C")</td>
+					<td>@(item.Price * item.StockCount).ToString("C")</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+
+	<hr />
+	<p><strong>Subtotal:</strong> @subtotal.ToString("C")</p>
+	<p><strong>Tax (@taxPercent%):</strong> @tax.ToString("C")</p>
+	<p><strong>Total:</strong> @total.ToString("C")</p>
+	@if (discountPercent > 0)
+	{
+		<p><strong>Discount (@discountPercent%):</strong> -@discountAmount.ToString("C")</p>
+	}
+	<p><strong>Grand Total:</strong> @grandTotal.ToString("C")</p>
+
+	<!-- PDF Download Button -->
+	<form asp-action="GenerateBill" asp-controller="Checkout" method="get" style="display:inline;">
+		<input type="hidden" name="orderId" value="@Model.OrderId" />
+		<button type="submit" class="btn btn-success" style="background-color: #702FFF;">
+			<i class="fas fa-file-pdf me-1"></i> Download Bill as PDF
+		</button>
+	</form>
+
+	<!-- Payment Button -->
+	<form asp-action="Pay" asp-controller="Payment" method="get" style="display:inline;">
+		<input type="hidden" name="accountId" value="@Model.Customer.Id" />
+		<input type="hidden" name="amount" value="@((int)(grandTotal * 100))" />
+		<input type="hidden" name="customerName" value="@Model.Customer.Name" />
+		<input type="hidden" name="customerEmail" value="@Model.Customer.Email" />
+		<input type="hidden" name="description" value="Payment for Order @Model.OrderCode" />
+		<button type="submit" class="btn btn-success" style="background-color: #702FFF;">
+			<i class="fas fa-credit-card me-1"></i> Pay
+		</button>
+	</form>
+
+</div>

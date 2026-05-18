@@ -1,0 +1,540 @@
+﻿@* @model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Feedback *@
+@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.FeedbackViewModel
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "/Views/Shared/Customer_Layout.cshtml";
+
+}
+
+<div class="page-content bg-white">
+    <!-- Banner  -->
+    <div class="ic-bnr-inr ic-bnr-inr-md style-1 overlay-black-middle" style="background-image:url('/Frontend/images/banner/bnr15.jpg');">
+        <div class="container">
+            <div class="ic-bnr-inr-entry">
+                <h1>Blog</h1>
+                <!-- Breadcrumb Row -->
+                <nav aria-label="breadcrumb" class="breadcrumb-row">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item active" aria-current="page">Blog</li>
+
+                    </ul>
+                </nav>
+                <!-- Breadcrumb Row End -->
+            </div>
+        </div>
+    </div>
+    <!-- Banner End -->
+
+
+
+    <section class="content-inner">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 order-lg-0 order-2">
+                    <aside class="side-bar sticky-top left">
+                        <div class="widget">
+                            <div class="search-bx wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <form role="search" method="post">
+                                    <div class="input-group">
+                                        <input name="text" class="form-control" placeholder="Search Here..." type="text">
+                                        <span class="input-group-btn">
+                                            <button type="submit" class="btn btn-primary sharp radius-no"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                        </span>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="widget widget_profile text-center wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                            <div class="ic-media m-b20">
+                                <img src="/Frontend/images/img/blog img 1.avif" alt="">
+                            </div>
+                            <div class="ic-info">
+                                <h4>Abdullah Hasan</h4>
+                                <p>I've tried several ISPs over the past few years, and none of them matched the consistency and support of Nexus. The customer care team is respectful, patient, and quick to solve problems.</p>
+                            </div>
+                            <div class="ic-social style-1 justify-content-center">
+                                <ul>
+                                    <li><a class="fab fa-facebook-f" target="_blank" href="https://www.facebook.com/"></a></li>
+                                    <li><a class="fab fa-instagram" target="_blank" href="https://www.instagram.com/"></a></li>
+                                    <li><a class="fab fa-twitter" target="_blank" href="https://twitter.com/"></a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- <div class="widget widget_categories wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                            <div class="widget-title">
+                                <h4 class="title">Category</h4>
+                                <div class="ic-separator bg-primary"></div>
+                            </div>
+                            <ul>
+                                <li class="cat-item"><a href="#">Business</a></li>
+                                <li class="cat-item"><a href="#">Analysis</a></li>
+                                <li class="cat-item"><a href="#n">Cryptocurrency</a></li>
+                                <li class="cat-item"><a href="#">Technology</a></li>
+                                <li class="cat-item"><a href="#">Finance</a></li>
+                                <li class="cat-item"><a href="#">Online Advisor</a></li>
+                            </ul>
+                        </div> -->
+
+                        <div class="widget recent-posts-entry wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                            <div class="widget-title">
+                                <h4 class="title">Recent Post</h4>
+                                <div class="ic-separator bg-primary"></div>
+                            </div>
+                            <div class="widget-post-bx">
+                                <div class="widget-post clearfix">
+                                    <div class="ic-media">
+                                        <img src="/Frontend/images/blog/recent-blog/pic3.jpg" alt="">
+                                    </div>
+                                    <div class="ic-info">
+                                        <h6 class="title"><a href="blog-details.html"> Stay connected anytime, anywhere.</a></h6>
+                                        <div class="ic-meta">
+                                            <ul>
+                                                <li class="post-date"> <i class="fa-solid fa-calendar-days"></i>   7 June, 2024</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-post clearfix">
+                                    <div class="ic-media">
+                                        <img src="/Frontend/images/blog/recent-blog/pic4.jpg" alt="">
+                                    </div>
+                                    <div class="ic-info">
+                                        <h6 class="title"><a href="blog-details.html">Experience seamless browsing and streaming with our high-speed broadband plans.</a></h6>
+                                        <div class="ic-meta">
+                                            <ul>
+                                                <li class="post-date"> <i class="fa-solid fa-calendar-days"></i>   7 June, 2024</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-post clearfix">
+                                    <div class="ic-media">
+                                        <img src="/Frontend/images/blog/recent-blog/pic5.jpg" alt="">
+                                    </div>
+                                    <div class="ic-info">
+                                        <h6 class="title"><a href="blog-details.html">Clear voice, zero interruptions.</a></h6>
+                                        <div class="ic-meta">
+                                            <ul>
+                                                <li class="post-date"> <i class="fa-solid fa-calendar-days"></i>   7 June, 2024</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-post clearfix">
+                                    <div class="ic-media">
+                                        <img src="/Frontend/images/blog/recent-blog/pic6.jpg" alt="">
+                                    </div>
+                                    <div class="ic-info">
+                                        <h6 class="title"><a href="blog-details.html">unlimited data, blazing speed, and 24/7 dedicated support. </a></h6>
+                                        <div class="ic-meta">
+                                            <ul>
+                                                <li class="post-date"> <i class="fa-solid fa-calendar-days"></i>   7 June, 2024</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="widget widget_tag_cloud wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                            <div class="widget-title">
+                                <h4 class="title">Tags</h4>
+                                <div class="ic-separator bg-primary"></div>
+                            </div>
+                            <div class="tagcloud">
+                                <a href="javascript:void(0);">Business</a>
+                                <a href="javascript:void(0);">Corporate</a>
+                                <a href="javascript:void(0);">Blog</a>
+                                <a href="javascript:void(0);">Marketing</a>
+                                <a href="javascript:void(0);">Creative</a>
+                                <a href="javascript:void(0);">Web</a>
+                                <a href="javascript:void(0);">Workers</a>
+                                <a href="javascript:void(0);">Mordern</a>
+                            </div>
+                        </div> -->
+
+                    </aside>
+                </div>
+
+                <div class="col-xl-8 col-lg-8 m-b40">
+                    <div class="ic-card style-2 m-b80 m-md-b40 m-sm-b20">
+                        <div class="ic-info pt-0 m-b30">
+                            <div class="ic-meta">
+                                <ul>
+                                    <li class="post-date"><i class="fa-solid fa-calendar-days"></i> 7 June, 2024</li>
+                                    <li class="post-author"><i class="fa-regular fa-address-card"></i>  <a href="javascript:void(0);"> By Abdullah Hasan</a></li>
+                                </ul>
+                            </div>
+                            <h3 class="ic-title">Nexus Communication has been transforming digital connectivity with reliable internet and telephone services for over 5 years.</h3>
+                        </div>
+                        <div class="ic-media video-bx style-2 overlay-black-light m-b40">
+                            <a href="blog-details.html"><img src="/Frontend/images/img/blog 2.avif" alt=""></a>
+
+                        </div>
+                        <p>
+                            What began as a small initiative to deliver Dial-Up and Landline connections has expanded into a multi-service organization with a strong customer base, retail reach, and industry recognition.
+
+                            With a focus on customer satisfaction, Nexus Communication has proudly connected 784 happy clients. Whether it’s high-speed broadband, flexible landline plans, or personalized technical support, the company ensures each client experiences seamless service.
+                        </p>
+                        <p>
+                            Their satisfaction continues to inspire Nexus to innovate and grow.
+
+                            Nexus has completed over 987 successful installations and service projects, showcasing their technical expertise and commitment to timely service. Their technical team works closely with every customer, conducting feasibility checks and providing tailored solutions to meet individual and corporate needs.
+                        </p>
+                        <blockquote class="block-quote style-2">
+                            <h4 class="m-b20">“At Nexus Communication, we don’t just connect homes — we empower lives through seamless connectivity and trusted service.”</h4>
+                            <cite>Alisha Waseem</cite>
+                        </blockquote>
+                        <p>Through strategic planning and customer-focused expansion, Nexus now operates 158 retail outlets throughout the region. These outlets provide customers with convenient access to support, billing, and connection applications, reducing dependency on centralized offices and making services more accessible.</p>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <ul class="wow fadeInUp  no-hover m-b30" data-wow-delay="2.0s">
+                                    <li><span><i class="fa-solid fa-check"></i></span> Nexus connects cities, homes, and hearts.</li>
+                                    <li><span><i class="fa-solid fa-check"></i></span> Reliable signals for modern smart starts.</li>
+                                    <li><span><i class="fa-solid fa-check"></i></span> Streamlined support that’s always near.</li>
+                                    <li><span><i class="fa-solid fa-check"></i></span> Clarity, speed, and service sincere.</li>
+                                </ul>
+                            </div>
+                            <div class="col-sm-6">
+                                <ul class="wow fadeInUp  no-hover m-b30" data-wow-delay="2.0s">
+                                    <li><span><i class="fa-solid fa-check"></i></span> Nexus connects cities, homes, and hearts.</li>
+                                    <li><span><i class="fa-solid fa-check"></i></span> Reliable signals for modern smart starts.</li>
+                                    <li><span><i class="fa-solid fa-check"></i></span> Streamlined support that’s always near.</li>
+                                    <li><span><i class="fa-solid fa-check"></i></span> Clarity, speed, and service sincere.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 m-b30">
+                                <div class="ic-media">
+                                    <img src="/Frontend/images/blog/blog-details/pic1.jpg" alt="" class="rounded">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 m-b30">
+                                <div class="ic-media">
+                                    <img src="/Frontend/images/blog/blog-details/pic2.jpg" alt="" class="rounded">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-3 m-b15">
+                                <a href="https://www.facebook.com/" target="_blank" class="btn-social d-block facebook"><i class="fab fa-facebook-square"></i>FACEBOOK</a>
+                            </div>
+                            <div class="col-lg-3 m-b15">
+                                <a href="https://www.instagram.com/" target="_blank" class="btn-social d-block instagram"><i class="fab fa-instagram"></i>INSTAGRAM</a>
+                            </div>
+                            <div class="col-lg-3 m-b15">
+                                <a href="https://www.youtube.com/" target="_blank" class="btn-social d-block youtube"><i class="fab fa-youtube"></i>YOUTUBE</a>
+                            </div>
+                            <div class="col-lg-3 m-b15">
+                                <a href="https://twitter.com/" target="_blank" class="btn-social d-block twitter"><i class="fab fa-twitter-square"></i>TWITTER</a>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="widget-title wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                        <h4 class="title">Related Blog</h4>
+                        <div class="ic-separator bg-primary"></div>
+                    </div>
+                    <div class="row m-b40 m-sm-b10">
+                        <div class="col-xl-6 m-b30">
+                            <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <div class="ic-media">
+                                    <a href="blog-details.html"><img src="/Frontend/images/blog/blog-grid/pic9.jpg" alt=""></a>
+                                    <div class="ic-meta">
+                                        <ul>
+                                            <li class="post-date"><i class="fa-solid fa-calendar-days"></i>   7 June, 2024</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="ic-info p-t20">
+                                    <h4 class="ic-title">
+                                        <a href="blog-details.html">
+                                            Feasibility Check Matters
+                                        </a>
+                                    </h4>
+                                    <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 m-b30">
+                            <div class="ic-card style-2 m-b30 wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <div class="ic-media">
+                                    <a href="blog-details.html"><img src="/Frontend/images/blog/blog-grid/pic10.jpg" alt=""></a>
+                                    <div class="ic-meta">
+                                        <ul>
+                                            <li class="post-date"><i class="fa-solid fa-calendar-days"></i>   7 June, 2024</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="ic-info p-t20">
+                                    <h4 class="ic-title"><a href="blog-details.html">Vendor & Equipment Insight</a></h4>
+                                    <a class="link-icon text-secondary" href="blog-details.html">Read More<i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clear" id="comment-list">
+                        <div class="comments-area style-1" id="comments">
+                            <div class="widget-title wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <h4 class="title">Comments</h4>
+                                <div class="ic-separator bg-primary"></div>
+                            </div>
+                            @foreach (var feedback in Model.FeedbackList)
+                            {
+                                <div class="clearfix wow fadeInUp" data-wow-delay="1s">
+                                    <!-- comment list END -->
+                                    <ol class="comment-list">
+                                        <li class="comment">
+                                            <div class="comment-body">
+                                                <div class="comment-author vcard">
+                                                    <img class="avatar photo" src="/Frontend/images/testimonials/large/pic1.jpg" alt="">
+                                                </div>
+                                                <div class="comment-info">
+                                                    <div class="title">
+                                                        <cite class="fn">@feedback.FirstName @feedback.LastName</cite>
+                                                        <!-- <div class="reply">
+                                                            <a href="javascript:void(0);" class="comment-reply-link">Reply</a>
+                                                        </div> -->
+                                                    </div>
+                                                    <p>@feedback.Message</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ol>
+                                    <!-- comment list END -->
+                                </div>
+
+                               @*  <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card h-100 shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">@feedback.FirstName @feedback.LastName</h5>
+                                            <p class="card-text">"@feedback.Message"</p>
+                                        </div>
+                                        <div class="card-footer text-muted">
+                                            Submitted on @feedback.SubmittedAt.ToString("dd MMM yyyy")
+                                        </div>
+                                    </div>
+                                </div> *@
+                            }
+                            <div class="widget-title wow fadeIn" data-wow-delay=".2s" data-wow-duration="2s">
+                                <h4 class="title">Leave Comment</h4>
+                                <div class="ic-separator bg-primary"></div>
+                            </div>
+                            <div class="clearfix wow fadeInUp" data-wow-delay="1s">
+                                <!-- Form -->
+                                <div class="comment-respond style-1" id="respond">
+                                    @* <form asp-controller="Feedback" asp-action="Create" method="post" class="comment-form"> *@
+                                    <form asp-controller="Feedback" asp-action="Create" method="post" class="comment-form">
+                                        @Html.AntiForgeryToken()
+                                        <p class="comment-form-author">
+                                            <label>First Name <span class="required">*</span></label>
+                                            <input asp-for="NewFeedback.FirstName" type="text" placeholder="First Name" />
+                                            <span asp-validation-for="NewFeedback.FirstName" class="text-danger"></span>
+                                        </p>
+                                        <p class="comment-form-author">
+                                            <label>Last Name <span class="required">*</span></label>
+                                            <input asp-for="NewFeedback.LastName" type="text" placeholder="Last Name" />
+                                            <span asp-validation-for="NewFeedback.LastName" class="text-danger"></span>
+                                        </p>
+                                        <p class="comment-form-email">
+                                            <label>Email <span class="required">*</span></label>
+                                            <input asp-for="NewFeedback.Email" type="text" placeholder="Email" />
+                                            <span asp-validation-for="NewFeedback.Email" class="text-danger"></span>
+                                        </p>
+                                        <p class="comment-form-comment">
+                                            <label>Message</label>
+                                            <textarea asp-for="NewFeedback.Message" rows="8" placeholder="Message"></textarea>
+                                            <span asp-validation-for="NewFeedback.Message" class="text-danger"></span>
+                                        </p>
+                                        <p class="form-submit">
+                                            <button type="submit" class="btn btn-primary btn-icon">Submit A Comment</button>
+                                        </p>
+                                    </form>
+
+                                </div>
+                                <!-- Form -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- FAQ -->
+    <section class="content-inner">
+        <div class="container">
+            <div class="row about-bx5">
+                <div class="col-lg-6 m-b30 align-self-center">
+                    <div class="ic-media">
+                        <img src="/Frontend/images/about/pic12.jpg" class="img1" alt="">
+                        <img src="/Frontend/images/about/pic13.jpg" class="img2" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-6 m-b30">
+                    <div class="section-head style-1 wow fadeInUp" data-wow-delay="1s">
+                        <span class="sub-title">FAQ</span>
+                        <h2 class="title">If You Have Any Questions</h2>
+                    </div>
+                    <div class="accordion ic-accordion style-1 wow fadeInUp" data-wow-delay="1.5s" id="aboutFaq">
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingOne">
+                                <a href="#" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#aboutOne" aria-expanded="true" aria-controls="aboutOne">
+                                    <span class="toggle-close"></span>
+                                    How can I apply for a new internet or landline connection?
+                                </a>
+                            </h4>
+                            <div id="aboutOne" class="accordion-collapse collapse show" aria-labelledby="aboutOne" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">You can apply for a new connection by logging into your customer account and visiting the “Place Order” page. Alternatively, you may visit your nearest Nexus retail shop to fill out an application form in person.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingTwo">
+                                <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#aboutTwo" aria-expanded="false" aria-controls="aboutTwo">
+                                    <span class="toggle-close"></span>
+                                    How can I check the status of my order or active connection?
+                                </a>
+                            </h4>
+                            <div id="aboutTwo" class="accordion-collapse collapse" aria-labelledby="aboutTwo" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">To check the status, go to the “Track Order” or “Connection Status” section on the website. Enter your unique Order ID (for pending orders) or Account ID (for active connections) to view the current status and any updates.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingThree">
+                                <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#aboutThree" aria-expanded="false" aria-controls="aboutTwo">
+                                    <span class="toggle-close"></span>
+                                    What happens if my location is not feasible for connection?
+                                </a>
+                            </h4>
+                            <div id="aboutThree" class="accordion-collapse collapse" aria-labelledby="aboutThree" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">If your area is not feasible, the technical team will notify you. Your order will be either canceled or placed on hold. No payment will be deducted unless the connection is successfully installed.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="headingFour">
+                                <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#aboutFour" aria-expanded="false" aria-controls="aboutTwo">
+                                    <span class="toggle-close"></span>
+                                    How do I view and pay my monthly bills?
+                                </a>
+                            </h4>
+                            <div id="aboutFour" class="accordion-collapse collapse" aria-labelledby="aboutFour" data-bs-parent="#aboutFaq">
+                                <div class="accordion-body">
+                                    <p class="m-b0">Log in to your account and go to the “Billing” section. There, you can view your current and past bills, download invoices, and make secure payments using the available options.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- testomial -->
+
+    <section class="content-inner-2 bg-gray half-shape-bottom-w">
+        <div class="container">
+            <div class="testimonial-wrapper">
+                <div class="row">
+                    <div class="col-lg-6 m-b0 m-md-b30">
+                        <div class="section-head style-1">
+                            <span class="sub-title">Testimonial</span>
+                            <h2 class="title">Our Client Say</h2>
+                        </div>
+                        <div class="swiper-container testimonial-swiper-2">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="testimonial-2 m-b40 m-t20">
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-text">
+                                                <p><i class="fas fa-quote-left"></i>I have been using Nexus Communication System for my home internet for over two years now, and I must say the experience has been exceptional. The broadband speed is stable even during peak hours, which is something I struggled with when using other providers. Their support team is always polite and quick to resolve any minor issues I’ve faced.<i class="fas fa-quote-right"></i></p>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-pic">
+                                            <img src="/Frontend/images/testimonials/pic1.jpg" alt="">
+                                            <div class="info">
+                                                <h4 class="testimonial-name">Omar Khalid</h4>
+                                                <span class="testimonial-position text-secondary">Web Developer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="testimonial-2 m-b40 m-t20">
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-text">
+                                                <p><i class="fas fa-quote-left"></i>As a small business owner, I needed both landline and broadband internet that could support my daily operations without interruptions. Nexus provided a great business plan that included a reliable high-speed connection and excellent customer service. Their technical team handled the installation quickly and also guided us through all the features of our plan.<i class="fas fa-quote-right"></i></p>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-pic">
+                                            <img src="/Frontend/images/testimonials/pic2.jpg" alt="">
+                                            <div class="info">
+                                                <h4 class="testimonial-name">Ahmed Raza</h4>
+                                                <span class="testimonial-position text-secondary">Web Developer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="testimonial-2 m-b40 m-t20">
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-text">
+                                                <p><i class="fas fa-quote-left"></i>Working from home full-time requires a fast and stable internet connection, and I’m glad I found Nexus. Their broadband speed is more than enough for video calls, streaming, and large file uploads. I also appreciate their effort to keep everything simple—from easy setup and clear billing to an intuitive customer portal. What stands out the most is their 24/7 customer support.<i class="fas fa-quote-right"></i></p>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-pic">
+                                            <img src="/Frontend/images/testimonials/pic3.jpg" alt="">
+                                            <div class="info">
+                                                <h4 class="testimonial-name">Ayesha Siddiqui</h4>
+                                                <span class="testimonial-position text-secondary">Web Developer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-pagination-2 d-inline-block">
+                            <div class="btn-prev swiper-button-prev"><i class="fas fa-chevron-left"></i></div>
+                            <div class="btn-next swiper-button-next"><i class="fas fa-chevron-right"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 align-self-end">
+                        <div class="ic-media">
+                            <img src="/Frontend/images/about/pic14.jpg" alt="" class="pic1">
+                            <img src="/Frontend/images/about/pic15.jpg" alt="" class="pic2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

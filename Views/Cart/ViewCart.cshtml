@@ -1,0 +1,66 @@
+﻿@model List<NEXUS_SERVICE_MARKETING_SYSTEM.Models.tblCart>
+@{
+	ViewData["Title"] = "View Cart";
+}
+<div class="container">
+	<h2 class="text-center">Your shopping cart</h2>
+	@if (Model.Count == 0)
+	{
+		<p>Your Cart Is Empty...</p>
+	}
+	else
+	{
+		<table class="table">
+			<thead>
+				<tr>
+					<th>Image</th>
+					<th>Product Name</th>
+					<th>Description</th>
+					<th>Price</th>
+					<th>Quantity</th>
+					<th>Total</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr>
+						<td>
+							<img src="~/products/@item.ImagePath" alt="@item.ProductName" style="width:80px;height:80px" />
+						</td>
+						<td>@item.ProductName</td>
+						<td>@item.Description</td>
+						<td>@item.Price $</td>
+						@* <td>@item.Quantity</td> *@
+						<td>
+							<div class="d-flex align-items-center">
+								<form asp-action="DecreaseQuantity" asp-controller="Cart" method="post" class="me-1">
+									<input type="hidden" name="cardId" value="@item.Id" />
+									<button type="submit" class="btn btn-outline-secondary">-</button>
+								</form>
+								<span>@item.StockCount</span>
+								<form asp-action="IncreaseQuantity" asp-controller="Cart" method="post" class="ms-1">
+									<input type="hidden" name="cardId" value="@item.Id" />
+									<button type="submit" class="btn btn-outline-secondary">+</button>
+								</form>
+
+							</div>
+						</td>
+						<td>@(item.StockCount * item.Price) $</td>
+						<td>
+							<form method="post" asp-action="RemoveFromCart" asp-controller="Cart">
+								<input type="hidden" name="cardId" value="@item.Id" />
+								<button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+							</form>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+		<div class="text-right">
+			<h4>Sub Total : @Model.Sum(item => item.StockCount * item.Price)$</h4>
+			<a href="@Url.Action("Checkout","Cart")" class="btn btn-outline-success">Proceed To CheckOut</a>
+		</div>
+	}
+</div>

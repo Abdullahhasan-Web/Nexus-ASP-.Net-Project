@@ -1,0 +1,52 @@
+﻿@* @model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Customer *@
+@* @{ *@
+@* 	ViewData["Title"] = "Register"; *@
+@* } *@
+@* <section class="signup"> *@
+@*     <div class="container"> *@
+@*         <div class="signup-content"> *@
+@*             <div class="signup-form"> *@
+@*                 <h2 class="form-title">Register</h2> *@
+@*                 @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0) *@
+@*                 { *@
+@*                     <div class="alert alert-danger"> *@
+@*                         @foreach (var ModelError in ViewData.ModelState.Values.SelectMany(v => v.Errors)) *@
+@*                         { *@
+@*                             <div> *@
+@*                                 @ModelError.ErrorMessage *@
+@*                             </div> *@
+@*                         } *@
+@*                     </div> *@
+@*                 } *@
+                
+@*                 <form method="post" asp-action="Register" class="register-form"> *@
+@*                     <div class="form-group"> *@
+@*                         <label for="name"><i class="zmdi zmdi-account material-icons-name"></i></label> *@
+@*                         <input type="text" asp-for="Name" placeholder="Your Name" /> *@
+@*                         <span asp-validation-for="Name" class="text-danger"></span> *@
+@*                     </div> *@
+@*                     <div class="form-group"> *@
+@*                         <label for="email"><i class="zmdi zmdi-email"></i></label> *@
+@*                         <input type="email" asp-for="Email"   placeholder="Your Email" /> *@
+@*                         <span asp-validation-for="Email" class="text-danger"></span> *@
+
+@*                     </div> *@
+@*                     <div class="form-group"> *@
+@*                         <label for="pass"><i class="zmdi zmdi-lock"></i></label> *@
+@*                         <input type="password" asp-for="PasswordHash" placeholder="Password" /> *@
+@*                         <span asp-validation-for="PasswordHash" class="text-danger"></span> *@
+
+@*                     </div> *@
+
+@*                     <div class="form-group form-button"> *@
+@*                         <input type="submit" name="signup" id="signup" class="form-submit" value="Register" /> *@
+@*                     </div> *@
+@*                 </form> *@
+@*             </div> *@
+@*             <div class="signup-image"> *@
+@*                 <figure><img src="/Form/images/signup-image.jpg" alt="sing up image"></figure> *@
+
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </section> *@

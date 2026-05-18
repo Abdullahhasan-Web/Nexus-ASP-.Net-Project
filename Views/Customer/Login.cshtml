@@ -1,0 +1,36 @@
+﻿@model NEXUS_SERVICE_MARKETING_SYSTEM.Models.Customer
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+
+}
+<div class="section-full content-inner bg-white" style="min-height: 75vh; padding-top: 80px; padding-bottom: 80px; margin-top: 120px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-8">
+                <div class="form-box bg-white shadow p-5 rounded">
+                    <h3 class="form-title mb-4 text-center">Login to Your Account</h3>
+                    <form method="post" asp-controller="Account" asp-action="Login" class="form">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email address</label>
+                            <input type="email" name="email" asp-for="Email" class="form-control" id="email" placeholder="Enter your email" required />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" name="password" asp-for="PasswordHash" class="form-control" id="password" placeholder="Enter your password" required />
+                            <span asp-validation-for="PasswordHash" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        </div>
+                    </form>
+                    <p class="mt-4 text-center">Don't have an account? <a href="/Account/Register" class="text-primary">Sign Up</a></p>
+                    <p class="text-center"><a href="forgot-password.html" class="text-muted">Forgot Password?</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

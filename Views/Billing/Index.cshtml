@@ -1,0 +1,57 @@
+﻿@model IEnumerable<NEXUS_SERVICE_MARKETING_SYSTEM.Models.Billing>
+@{
+    ViewData["Title"] = "Billing Records";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+<div class="main-panel">
+    <div class="row">
+        <div class="col-12 text-center">
+<h2>Billing Records</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Billing</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Plan</th>
+            <th>Bill Date</th>
+            <th>Amount</th>
+            <th>Tax %</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Paid On</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var bill in Model)
+        {
+            <tr>
+                <td>@bill.Customer.Name</td>
+                <td>@bill.Plan.PlanName</td>
+                <td>@bill.BillDate.ToShortDateString()</td>
+                <td>@bill.Amount.ToString("C")</td>
+                <td>@bill.ServiceTaxPercent %</td>
+                <td>@(bill.Amount + (bill.Amount * bill.ServiceTaxPercent / 100)).ToString("C")</td>
+                <td>@(bill.IsPaid ? "Paid" : "Unpaid")</td>
+                <td>@(bill.PaidOn?.ToShortDateString() ?? "-")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@bill.BillingId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@bill.BillingId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@bill.BillingId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+        </div>
+    </div>
+</div>
